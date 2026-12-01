@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-30",
+"updated": "2026-12-01",
 "videos": [
 {
 "ch": "Storyline Online",
@@ -512,6 +512,14 @@
 "id": "_Bpla6Hz-SE",
 "title": "Season 1 Episode 9 | Full Episode | Word Girl",
 "sec": 1366
+},
+{
+"ch": "Bluey",
+"key": "UCVzLLZkDuFGAE2BGdBuBNBg",
+"cat": "words",
+"id": "AILPonCjCQg",
+"title": "Verandah Santa Snowglobe Cake with Myf vs Rove ☃️ 🎅 🎂 ! | Bluey Cake Off | Bluey",
+"sec": 348
 },
 {
 "ch": "Bluey",
@@ -1669,6 +1677,14 @@
 "ch": "Odd Squad",
 "key": "UCNTJoDF--ZRdsls2HOKAwRw",
 "cat": "science",
+"id": "zQEbimaG9FU",
+"title": "🎅 Odd Squad Saves Santa’s Missing Reindeer! | Odd Squad | STEM Shows for Kids",
+"sec": 193
+},
+{
+"ch": "Odd Squad",
+"key": "UCNTJoDF--ZRdsls2HOKAwRw",
+"cat": "science",
 "id": "e-sYsxUm5s0",
 "title": "🍒 Who Stole HALF the Fruit?! 🕵️ | Odd Squad | STEM Shows for Kids",
 "sec": 150
@@ -1896,14 +1912,6 @@
 "id": "Pcx722rrryU",
 "title": "😂 Olive & Otto Flatten the Villain! | Odd Squad | STEM Shows for Kids",
 "sec": 128
-},
-{
-"ch": "Odd Squad",
-"key": "UCNTJoDF--ZRdsls2HOKAwRw",
-"cat": "science",
-"id": "P0bAa_ZgBj4",
-"title": "👑 Princess Room Panic Solving a Number Puzzle! | Odd Squad | STEM Shows for Kids",
-"sec": 182
 },
 {
 "ch": "Numberock",
@@ -2149,6 +2157,14 @@
 "ch": "Scratch Garden",
 "key": "UC8NFs-VWUsyuq4zaYVVMgCQ",
 "cat": "science",
+"id": "Tm5sTxB6JmU",
+"title": "Can You Find Kevin? Winter Holiday Edition! | Scratch Garden",
+"sec": 184
+},
+{
+"ch": "Scratch Garden",
+"key": "UC8NFs-VWUsyuq4zaYVVMgCQ",
+"cat": "science",
 "id": "V5GML3eDiQM",
 "title": "4s Multiplication Song | Sing the Four Times Table | Scratch Garden",
 "sec": 145
@@ -2376,14 +2392,6 @@
 "id": "XVrM-IWnYIw",
 "title": "Fish and Chips and Vinegar (Alternate Terrible Version) with Scratch Garden Characters!",
 "sec": 205
-},
-{
-"ch": "Scratch Garden",
-"key": "UC8NFs-VWUsyuq4zaYVVMgCQ",
-"cat": "science",
-"id": "OGYuaK1EtPI",
-"title": "There's a Hole in the Bottom of the Sea | Scratch Garden Characters Super Funny Version!",
-"sec": 220
 },
 {
 "ch": "Jared Owen",
@@ -3349,6 +3357,30 @@
 "ch": "Hot Wheels",
 "key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
 "cat": "science",
+"id": "mLeWuBDidNE",
+"title": "The ULTIMATE Hot Wheels Monster Trucks: Marble Run COMPILATION | 10 MINUTES | HOT WHEELS",
+"sec": 282
+},
+{
+"ch": "Hot Wheels",
+"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
+"cat": "science",
+"id": "oRUDOsvV_PM",
+"title": "City, Pickup, or Creature Truck? | HWMT Quiz Break: Which Monster Truck Are You? | Episode 10",
+"sec": 153
+},
+{
+"ch": "Hot Wheels",
+"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
+"cat": "science",
+"id": "RPaenkjX0bI",
+"title": "Rank the COOLEST Hot Wheels Legends Cars! | Hot Wheels Legends Live: Las Vegas",
+"sec": 161
+},
+{
+"ch": "Hot Wheels",
+"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
+"cat": "science",
 "id": "9zUvBWj57FE",
 "title": "Tracking Footprints in the Desert! | Matchbox Off-Roaders | Episode 4",
 "sec": 148
@@ -3560,30 +3592,6 @@
 "id": "sBBC25gF7_M",
 "title": "The Matchbox Crew in Highway Heroes! 🚛🚨 | Episode 7 | Matchbox Adventures",
 "sec": 336
-},
-{
-"ch": "Hot Wheels",
-"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
-"cat": "science",
-"id": "74zRXsHC3FY",
-"title": "Wreckin' Wolf Joins the Battle Against Gunkzilla! ⚡ | Hot Wheels Monster Trucks: Mutant Chaos PART 6",
-"sec": 309
-},
-{
-"ch": "Hot Wheels",
-"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
-"cat": "science",
-"id": "y6WBamfXmUU",
-"title": "What's Your Crash Attack?! | HWMT Quiz Break: Which Monster Truck Are You? | Episode 2",
-"sec": 152
-},
-{
-"ch": "Hot Wheels",
-"key": "UClbYzBq_iCnk4Vg4HF1MhfQ",
-"cat": "science",
-"id": "LjAl7a9HXUA",
-"title": "Michelle Khare Breaks Down the MOST IMPOSSIBLE STUNTS in Hot Wheels Let's Race History! | Episode 3",
-"sec": 158
 },
 {
 "ch": "Blaze and the Monster Machines",
@@ -8301,6 +8309,22 @@
 "ch": "Jack Hartmann",
 "key": "UCVcQH8A634mauPrGbWs7QlQ",
 "cat": "arts",
+"id": "_gyiQ5wxNAQ",
+"title": "Letter U | Get Ready, Get Set, Let's Learn About the Alphabet! | Jack Hartmann",
+"sec": 287
+},
+{
+"ch": "Jack Hartmann",
+"key": "UCVcQH8A634mauPrGbWs7QlQ",
+"cat": "arts",
+"id": "7jCBRVW3q6k",
+"title": "Letter U (UFLI) | Get Ready, Get Set, Let's Learn About the Alphabet! | Jack Hartmann",
+"sec": 287
+},
+{
+"ch": "Jack Hartmann",
+"key": "UCVcQH8A634mauPrGbWs7QlQ",
+"cat": "arts",
 "id": "EJ2ebxNwVPs",
 "title": "Letter T | Get Ready, Get Set, Let's Learn About the Alphabet! | Jack Hartmann",
 "sec": 214
@@ -8520,22 +8544,6 @@
 "id": "Hocfvp5QItE",
 "title": "Alphabet Zoo | UFLI Version | Jack Hartmann",
 "sec": 232
-},
-{
-"ch": "Jack Hartmann",
-"key": "UCVcQH8A634mauPrGbWs7QlQ",
-"cat": "arts",
-"id": "6pulTiyhepQ",
-"title": "The Halloween Pattern Party! | Jack Hartmann",
-"sec": 248
-},
-{
-"ch": "Jack Hartmann",
-"key": "UCVcQH8A634mauPrGbWs7QlQ",
-"cat": "arts",
-"id": "UQi-eTGICTk",
-"title": "The Worker Bees' ABCs! | Jack Hartmann",
-"sec": 160
 },
 {
 "ch": "Tiny Classics",

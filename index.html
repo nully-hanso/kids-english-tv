@@ -233,7 +233,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   position: fixed; inset: 0; z-index: 10; background: var(--paper); display: flex; flex-direction: column;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
-.phead { padding: 10px 16px 0; display: flex; align-items: center; gap: 10px; }
+.phead { padding: 16px 16px 0 calc(16px + var(--tt-home-w, 0px)); display: flex; align-items: center; gap: 10px; }
 .close { border: 0; background: var(--bg); border-radius: 999px; padding: 9px 16px; font-family: var(--ko); font-size: 17px; cursor: pointer; flex: none; }
 .tray { display: flex; gap: 6px; flex: 1; justify-content: center; min-width: 0; }
 .slot { width: 64px; aspect-ratio: 16 / 9; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; border: 0; padding: 0; background: var(--bg); cursor: pointer; flex: 0 1 auto; position: relative; }
@@ -272,7 +272,9 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   position: fixed; inset: 0; background: #000; z-index: 20; display: flex; flex-direction: column;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
-.pbar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.pbar { display: flex; align-items: center; gap: 12px; padding: 16px 14px 10px calc(14px + var(--tt-home-w, 0px)); }
+/* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 위 막대의 첫 칸. 영상(iframe)은 막대 아래라 가리지 않음 */
+:root { --tt-home-x: 16px; --tt-home-y: 10px; }
 .back { border: 0; border-radius: 999px; background: var(--sun); color: var(--ink); padding: 9px 18px; font-family: var(--ko); font-size: 19px; cursor: pointer; display: flex; align-items: center; gap: 6px; flex: none; }
 .now { color: #fff; font-family: var(--display); font-size: 17px; font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timepill { flex: none; color: #fff; background: rgba(255,255,255,.16); border-radius: 999px; padding: 7px 12px; font-family: var(--display); font-variant-numeric: tabular-nums; }
@@ -308,7 +310,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 body { background: var(--midnight); }
 .home { position: relative; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--midnight); }
 .home .top { position: absolute; z-index: 6; left: 0; right: 0; top: 0;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 calc(max(16px, env(safe-area-inset-left, 0px)) + var(--tt-home-w, 0px)); }
 .home .center { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: 0; justify-content: flex-start; max-width: 920px; }
 .scene { position: relative; height: clamp(340px, 62vh, 660px); overflow: hidden; transition: height .5s ease; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1200,7 +1202,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) tick
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-16-1";
+const BUILD = "2026-12-16-2";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
   try {

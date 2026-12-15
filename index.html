@@ -13,22 +13,6 @@
 <title>우리집 English TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&display=swap">
-<!-- 손글씨 로딩 화면: 아침 방송 중에 열면 '아침 극장', 극장 중에 열면 '영+튜브'(세션마다 한 번).
-     두 문이 있는 첫 화면으로 열리면 여기선 안 보이고, 문을 열 때 그 쪽 이름이 나와요(아래 tvSplash).
-     글씨 그리기 전에 깜빡이지 않게 같은 남색 가림막부터 깔아요. 4초 안전망으로 가림막이 남지 않게. -->
-<style>html.ts-cover::after{content:"";position:fixed;inset:0;z-index:2147483600;background:#17132f}</style>
-<script>
-(function(){
-  try{
-    var g=function(n){ return JSON.parse(localStorage.getItem(n)); }, m=g("mode");
-    var k=(m==="morning"||m==="theater")&&(+g("timerEnd")>Date.now()||+g("pausedLeft")) ? (m==="morning"?"morning":"youtube") : null;
-    if(!k||sessionStorage.getItem("tsSeen-"+k)) return;
-    window.TS_OPEN=k;
-    var r=document.documentElement; r.classList.add("ts-cover");
-    setTimeout(function(){ r.classList.remove("ts-cover"); },4000);
-  }catch(e){}
-})();
-</script>
 <style>
 /* 첫 화면은 작은 극장: 막이 드리운 스크린에 약속 한 줄, 그 앞에 '티켓' 3장. 고른 영상을 끝까지 보면 '다 봤어요' 도장이 찍혀요.
    고르는 화면: 묶음 탭 → 채널별로 영상이 가로로 줄지어 있어요. */
@@ -803,7 +787,7 @@ function renderHome(justId) {
 
 // 문은 하루에 한 번씩. 오늘 이미 쓴 문은 엄마 아빠 확인을 거쳐야 다시 열려요.
 function openDoor(m, min, name, go) {
-  const run = () => { startTimer(min, m); go(); if (timerEnd && window.tvSplash) tvSplash(m === "morning" ? "morning" : "youtube"); };
+  const run = () => { startTimer(min, m); go(); };
   if (usedToday()[m]) gate(`오늘 ${name}은 이미 봤어요. 한 번 더 열어 줄까요?`, run); else run();
 }
 $("#goMorning").addEventListener("click", () => openDoor("morning", 15, "아침 방송", playMorning));
@@ -1215,7 +1199,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) tick
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-15-2";
+const BUILD = "2026-12-15-3";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
   try {
@@ -1240,29 +1224,6 @@ fetch("stage.json?b=" + BUILD, { cache: "no-store" }).then(r => r.ok ? r.json() 
 ["tab", "picks", "watched"].forEach(k => { try { localStorage.removeItem(k); } catch {} });
 renderHome();
 tick();
-</script>
-<script src="titles.js"></script>
-<script src="title-splash.js"></script>
-<script>
-// 손글씨 로딩 화면(kids-hub/splash-preview.html과 같은 설정). 이름마다 세션에 한 번.
-(function () {
-  var STAGE = '<style>.ts-stage{background:#2a1f4f}.ts-stage img{position:absolute;top:0;height:100%;max-width:none}' +
-    '.ts-stage .sky{inset:0;width:100%;object-fit:cover}.ts-stage .l{left:-2%}.ts-stage .r{right:-2%}' +
-    '.ts-stage .val{position:absolute;left:0;right:0;top:0;height:18%;background:url(assets/valance.webp) repeat-x left top/auto 100%}' +
-    '.ts-stage .dim{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(23,19,47,.55),rgba(23,19,47,0))}</style>' +
-    '<div class="ts-stage"><img class="sky" src="assets/sky.webp" alt=""><img class="l" src="assets/curtain-left.webp" alt="">' +
-    '<img class="r" src="assets/curtain-right.webp" alt=""><div class="val"></div><div class="dim"></div></div>';
-  var OPT = {
-    morning: { bg: "#17132f", ink: "#FFF0D5", emblem: "assets/icon-morning.webp" },
-    youtube: { bg: "#17132f", ink: "#FFF0D5", art: STAGE }
-  };
-  window.tvSplash = function (k) {
-    try { if (sessionStorage.getItem("tsSeen-" + k)) return; sessionStorage.setItem("tsSeen-" + k, "1"); } catch (e) {}
-    if (window.TitleSplash) TitleSplash.show(Object.assign({ title: k }, OPT[k]));
-  };
-  if (window.TS_OPEN) tvSplash(TS_OPEN);
-  document.documentElement.classList.remove("ts-cover"); // 그림 층이 덮었으니 가림막은 걷어요
-})();
 </script>
 <script src="backup.js" data-app="english-tv" defer></script>
 </body>

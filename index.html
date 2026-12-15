@@ -411,7 +411,7 @@ body { background: var(--midnight); }
 </style>
 <link rel="stylesheet" href="stage.css">
 <script src="stage.js"></script>
-<script src="/kids-hub/shared/tt.js" defer></script>
+<script src="/kids-hub/shared/tt.js"></script> <!-- defer 없이: 앱이 진도를 읽기 전에 사람마다 칸을 바꿔 끼움 -->
 </head>
 <body>
 
@@ -1202,7 +1202,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) tick
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-16-2";
+const BUILD = "2026-12-16-3";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
   try {

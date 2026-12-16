@@ -13,6 +13,7 @@
 <title>우리집 English TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&display=swap">
+<link rel="stylesheet" href="/kids-hub/shared/tt.css">
 <style>
 /* 첫 화면은 작은 극장: 막이 드리운 스크린에 약속 한 줄, 그 앞에 '티켓' 3장. 고른 영상을 끝까지 보면 '다 봤어요' 도장이 찍혀요.
    고르는 화면: 묶음 탭 → 채널별로 영상이 가로로 줄지어 있어요. */
@@ -30,11 +31,18 @@
   --velvet: #b3123f;    /* 막 */
   --velvet-2: #7e0b2c;
   --bulb: #ffd36b;      /* 간판 전구 */
-  --dim: #b4add6;       /* 어두운 바탕의 보조 글씨 */
-  --display: "Fredoka", "Jua", system-ui, sans-serif;
-  --ko: "Jua", "Fredoka", system-ui, sans-serif;
+  --dim: var(--tt-dim);  /* 어두운 바탕의 보조 글씨 */
+  --display: var(--tt-en);
+  --ko: var(--tt-ko);
   color-scheme: light;
+  /* 틈틈의 세계 공통 값(tt.css) 위에 극장 색: 한밤 극장 벽 · 크림 글씨 · 라벤더 · 주 버튼은 빨간 막 */
+  --tt-bg: #17132F; --tt-ink: #FFF0D5; --tt-dim: #AFA0D4; --tt-track: #4B3F7A; --tt-well: #2A2150;
+  --tt-go: #E23A3A; --tt-on-go: #FFFFFF;
+  /* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 머리줄의 첫 칸. 미로와 같은 자리(위 띠 아래 8px) */
+  --tt-home-x: 12px; --tt-home-y: calc(var(--tt-sys) - env(safe-area-inset-top, 0px) + 8px);
 }
+/* 흰 바탕 화면(고르기·다 봤어요·창)에서는 공통 버튼이 짙은 글씨로 */
+.picker, .cheer, .sheet .card { --tt-bg: var(--paper); --tt-ink: var(--ink); --tt-dim: var(--muted); --tt-track: var(--line); --tt-well: var(--bg); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
@@ -59,12 +67,9 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   text-shadow: 0 0 10px rgba(255,211,107,.6); filter: drop-shadow(0 0 4px rgba(255,211,107,.45));
 }
 .timers { margin-left: auto; display: flex; gap: 6px; }
-.timerbtn {
-  border: 0; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; padding: 8px 12px; cursor: pointer;
-  display: flex; align-items: center; gap: 6px; font-family: var(--ko); font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
-.timerbtn[aria-pressed="true"] { background: var(--bulb); color: var(--ink); }
+/* 남은 시간: 공통 버튼, 무대 그림 위라 바탕을 살짝 깔아요 */
+.timerbtn { height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s3) 2px; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--tt-bg) 72%, transparent); }
 
 .center {
   flex: 1; width: 100%; max-width: 460px; margin: 0 auto;
@@ -97,7 +102,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   --c: var(--coral);
   position: relative; display: flex; align-items: stretch; width: 100%; min-height: 104px;
   border: 0; padding: 0; cursor: pointer; text-align: left; background: var(--paper); color: var(--ink);
-  border-radius: 18px; overflow: hidden;
+  border-radius: var(--tt-r-board); overflow: hidden;
   /* 양옆 반원 홈: 티켓 모양 */
   -webkit-mask: radial-gradient(circle 13px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
                 radial-gradient(circle 13px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
@@ -114,13 +119,13 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   flex: 1; min-width: 0; padding: 12px 22px 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
   border-left: 3px dashed var(--line);
 }
-.ticket .t { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ticket .m { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ticket .t { font-family: var(--display); font-weight: 600; font-size: var(--tt-t1); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ticket .m { font-size: var(--tt-t1); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ticket .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .ticket .bar i { display: block; height: 100%; background: var(--c); border-radius: 3px; }
 /* 빈 티켓 */
-.ticket.empty { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 3px rgba(255,255,255,.16); -webkit-mask: none; mask: none; border-radius: 18px; align-items: center; justify-content: center; color: var(--dim); font-size: 20px; gap: 8px; }
-.ticket.empty::before { content: "+"; font-family: var(--display); font-size: 30px; line-height: 1; color: var(--c); }
+.ticket.empty { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 3px rgba(255,255,255,.16); -webkit-mask: none; mask: none; border-radius: var(--tt-r-board); align-items: center; justify-content: center; color: var(--dim); font-size: var(--tt-t2); gap: var(--tt-s2); }
+.ticket.empty .tt-icon { width: 30px; height: 30px; color: var(--c); }
 /* 다 본 티켓: 도장 */
 .ticket.done .stub img, .ticket.done .t { opacity: .45; }
 .stamp.quit { border-color: #4b587c; color: #4b587c; background: #fff; }
@@ -154,14 +159,13 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 }
 .spot.done { border: 3px solid var(--coral); color: var(--coral); background: #fff; transform: rotate(-12deg); }
 .spot.quit { border: 3px solid #8a93b3; color: #4b587c; background: #fff; transform: rotate(-12deg); }
-.habit { text-align: center; color: var(--dim); font-size: 15px; margin: 12px 0 0; }
-.cta {
-  margin: 28px auto 0; display: block; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--bulb); color: var(--ink); font-family: var(--ko); font-size: 21px; padding: 15px 30px;
-}
-.undo { display: block; margin: 20px auto 0; border: 0; background: none; color: var(--dim); font-family: var(--ko); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 8px; }
-.pundo { color: var(--muted); margin: 6px auto 0; padding: 4px 8px; flex: none; }
-.foot { text-align: center; color: var(--dim); font-size: 14px; margin: 0; opacity: .8; }
+.habit { text-align: center; color: var(--dim); font-size: var(--tt-t1); margin: var(--tt-s2) 0 0; }
+/* 이 화면의 주 버튼 하나(tt-go, 빨강) */
+.cta { display: flex; width: fit-content; margin: var(--tt-s4) auto 0; }
+.undo { display: flex; width: fit-content; margin: var(--tt-s3) auto 0; height: var(--tt-tap); padding: 0 var(--tt-s3) 2px;
+  color: var(--tt-dim); font-size: var(--tt-t1); text-decoration: underline; text-underline-offset: 4px; }
+.pundo { margin: 0 auto; flex: none; }
+.foot { text-align: center; color: var(--dim); font-size: var(--tt-t1); margin: 0; opacity: .8; }
 .foot a { color: var(--dim); }
 @media (orientation: landscape) and (min-width: 700px) {
   .center { max-width: 900px; padding-top: 16px; }
@@ -178,7 +182,6 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 @media (min-width: 700px) and (min-height: 600px) {
   .home { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
   .brand { font-size: 24px; padding: 5px 16px; }
-  .timerbtn { font-size: 19px; padding: 10px 16px; }
   .center { max-width: min(880px, 100%); padding: 24px 0 32px; }
   .theater { padding: 0 64px; }
   .theater::before, .theater::after { width: 60px; }
@@ -196,16 +199,9 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   .door .dm { font-size: 58px; }
   .door .ds { font-size: 18px; }
   .ticket { min-height: 132px; }
-  .ticket .t { font-size: 19px; }
-  .ticket .m { font-size: 16px; }
-  .ticket.empty { font-size: 24px; }
   .stamp { font-size: 22px; }
   .stamps { gap: 28px; margin-top: 32px; }
   .spot { width: 88px; height: 88px; font-size: 16px; }
-  .habit { font-size: 19px; }
-  .cta { font-size: 24px; padding: 18px 38px; }
-  .undo { font-size: 18px; }
-  .foot { font-size: 16px; }
 }
 @media (orientation: portrait) and (min-width: 700px) {
   .center { max-width: min(720px, 100%); }
@@ -230,54 +226,57 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 
 /* ---------- 고르는 화면 ---------- */
 .picker {
-  position: fixed; inset: 0; z-index: 10; background: var(--paper); display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  position: fixed; inset: 0; z-index: 10; background: var(--paper); color: var(--ink); display: flex; flex-direction: column;
+  padding: var(--tt-sys) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
-.phead { padding: 16px 16px 0 calc(16px + var(--tt-home-w, 0px)); display: flex; align-items: center; gap: 10px; }
-.close { border: 0; background: var(--bg); border-radius: 999px; padding: 9px 16px; font-family: var(--ko); font-size: 17px; cursor: pointer; flex: none; }
-.tray { display: flex; gap: 6px; flex: 1; justify-content: center; min-width: 0; }
-.slot { width: 64px; aspect-ratio: 16 / 9; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; border: 0; padding: 0; background: var(--bg); cursor: pointer; flex: 0 1 auto; position: relative; }
+.phead { padding: 8px 12px 0 calc(12px + var(--tt-home-w, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-s2); }
+.phead .tt-btn, .pbar .tt-btn { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s3) 2px; gap: 8px; }
+.tray { display: flex; gap: var(--tt-s1); flex: 1; justify-content: center; min-width: 0; }
+/* 담은 칸: 눌러서 빼요. 손가락 칸 64 높이 */
+.slot { width: 96px; min-width: var(--tt-tap); height: var(--tt-tap); border-radius: var(--tt-r-cell); box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; border: 0; padding: 0; background: var(--bg); cursor: pointer; flex: 0 1 auto; position: relative; }
 .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slot:nth-child(1) { --c: var(--coral); } .slot:nth-child(2) { --c: var(--sun); } .slot:nth-child(3) { --c: var(--teal); }
 .slot.on { box-shadow: 0 0 0 3px var(--c); }
 .tray.shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.ok { border: 0; border-radius: 999px; background: var(--ink); color: #fff; padding: 9px 16px; font-family: var(--ko); font-size: 17px; cursor: pointer; flex: none; }
-.ok:disabled { background: var(--line); color: var(--muted); cursor: default; }
-.ptabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 10px; scrollbar-width: none; flex: none; }
+/* 좁으면 담은 칸은 아랫줄로 */
+@media (max-width: 700px) { .tray { order: 1; flex-basis: 100%; } }
+.ptabs { display: flex; gap: var(--tt-s2); overflow-x: auto; padding: var(--tt-s2) var(--tt-s3); scrollbar-width: none; flex: none; }
 .ptabs::-webkit-scrollbar { display: none; }
-.ptab { flex: none; border: 0; border-radius: 999px; padding: 9px 15px; background: var(--bg); font-family: var(--ko); font-size: 17px; cursor: pointer; }
-.ptab[aria-pressed="true"] { background: var(--g); color: #fff; }
+.ptab { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s4) 2px; }
+.ptab[aria-pressed="true"] { background: var(--g); color: #fff; box-shadow: none; }
 .pbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
 .chrow { margin: 14px 0 22px; }
 .chname { display: flex; align-items: center; gap: 10px; padding: 0 16px; margin: 0 0 10px; font-family: var(--display); font-weight: 600; font-size: 18px; }
 .chname img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--bg); flex: none; }
-.chname small { font-family: var(--ko); font-size: 13px; color: var(--muted); font-weight: 400; }
+.chname small { font-family: var(--ko); font-size: var(--tt-t1); color: var(--muted); font-weight: 400; }
 .strip { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
 .vid { flex: none; width: 168px; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; }
 .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--bg); }
 .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(28,43,75,.85); color: #fff; font-family: var(--display); font-size: 12px; padding: 1px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
-.vt { font-family: var(--display); font-weight: 500; font-size: 14px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vt { font-family: var(--display); font-weight: 500; font-size: var(--tt-t1); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .vid.picked .vthumb { box-shadow: 0 0 0 4px var(--c); }
-.vid.picked .vthumb::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(28,43,75,.45); color: #fff; font-family: var(--display); font-size: 36px; font-weight: 700; }
+.vid.picked .vthumb::after { content: ""; position: absolute; inset: 0; background: rgba(28,43,75,.45); }
+.vcheck { display: none; }
+.vid.picked .vcheck { display: block; position: absolute; z-index: 1; inset: 0; margin: auto; width: 40px; height: 40px; color: #fff; }
 .hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; padding: 10px 16px; }
 .hgrid .vid { width: auto; }
-.vch { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vch { font-size: var(--tt-t1); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .note { color: var(--muted); text-align: center; padding: 40px 24px; font-size: 18px; line-height: 1.5; }
 
 /* ---------- 플레이어 ---------- */
 .player {
   position: fixed; inset: 0; background: #000; z-index: 20; display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  padding: var(--tt-sys) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
-.pbar { display: flex; align-items: center; gap: 12px; padding: 16px 14px 10px calc(14px + var(--tt-home-w, 0px)); }
+.pbar { display: flex; align-items: center; gap: var(--tt-s2); padding: 8px 12px 8px calc(12px + var(--tt-home-w, 0px)); }
 /* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 위 막대의 첫 칸. 영상(iframe)은 막대 아래라 가리지 않음 */
-:root { --tt-home-x: 16px; --tt-home-y: 10px; }
-.back { border: 0; border-radius: 999px; background: var(--sun); color: var(--ink); padding: 9px 18px; font-family: var(--ko); font-size: 19px; cursor: pointer; display: flex; align-items: center; gap: 6px; flex: none; }
-.now { color: #fff; font-family: var(--display); font-size: 17px; font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.timepill { flex: none; color: #fff; background: rgba(255,255,255,.16); border-radius: 999px; padding: 7px 12px; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.pbar .quit { background: none; color: var(--tt-ink); }   /* .quit은 도장에도 쓰여서 여기서만 덮어써요 */
+@media (max-width: 600px) { .pbar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pbar .back { width: var(--tt-tap); padding: 0; } }
+.now { color: #fff; font-family: var(--display); font-size: var(--tt-t1); font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timepill { font-family: var(--display); font-variant-numeric: tabular-nums; }
 .quit { flex: none; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; padding: 8px 14px; font-family: var(--ko); font-size: 16px; cursor: pointer; }
 .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .frame { width: 100%; aspect-ratio: 16 / 9; flex: none; }
@@ -289,14 +288,14 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   gap: 16px; padding: 24px; text-align: center;
 }
 .cheer { background: var(--bg); }
-.cheer h2, .timeup h2 { font-family: var(--ko); font-weight: 400; font-size: clamp(30px, 8vw, 48px); margin: 0; }
-.cheer p { margin: 0; font-size: 19px; color: var(--muted); }
+.cheer h2, .timeup h2 { font-family: var(--ko); font-weight: 400; font-size: var(--tt-t4); margin: 0; }
+.cheer p { margin: 0; font-size: var(--tt-t2); color: var(--muted); }
 .cheer .big { width: 124px; height: 124px; border-radius: 50%; border: 6px solid var(--coral); color: var(--coral); display: grid; place-items: center; font-family: var(--ko); font-size: 25px; transform: rotate(-12deg); animation: stamp2 .5s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes stamp2 { from { transform: rotate(-12deg) scale(2.4); opacity: 0; } }
-.cheer button { margin-top: 10px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; padding: 14px 28px; font-family: var(--ko); font-size: 20px; cursor: pointer; }
+.cheer .tt-btn { margin-top: var(--tt-s2); }
 .timeup { background: var(--ink); color: #fff; z-index: 50; }
 .timeup .moon { width: 110px; height: 110px; }
-.timeup p { margin: 0; font-size: 20px; color: #c3cde6; }
+.timeup p { margin: 0; font-size: var(--tt-t2); color: #c3cde6; }
 .hold { position: relative; overflow: hidden; margin-top: 24px; border: 2px solid rgba(255,255,255,.35); border-radius: 999px; background: transparent; color: #c3cde6; padding: 12px 22px; font-family: var(--ko); font-size: 17px; cursor: pointer; -webkit-touch-callout: none; touch-action: none; }
 .hold::before { content: ""; position: absolute; inset: 0; background: rgba(255,196,61,.45); transform: scaleX(0); transform-origin: left; z-index: -1; }
 .hold.holding::before { transform: scaleX(1); transition: transform 3s linear; }
@@ -306,11 +305,11 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 }
 
 /* ===== 무대(2026-11-23 시안 반영): 막이 묶인 극장 너머로 동화·우주·자연·과학의 세계 ===== */
-:root { --midnight: #17132f; --theater: #30254f; --gold: #ffc857; --cream: #fff0d5; --lavender: #afa0d4; --sky2: #76bceb; }
+:root { --midnight: var(--tt-bg); --theater: #30254f; --gold: #ffc857; --cream: var(--tt-ink); --lavender: var(--tt-dim); --sky2: #76bceb; }
 body { background: var(--midnight); }
 .home { position: relative; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--midnight); }
-.home .top { position: absolute; z-index: 6; left: 0; right: 0; top: 0;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 0 calc(max(16px, env(safe-area-inset-left, 0px)) + var(--tt-home-w, 0px)); }
+.home .top { position: absolute; z-index: 6; left: 0; right: 0; top: 0; min-height: calc(var(--tt-sys) + 8px + var(--tt-tap));
+  padding: calc(var(--tt-sys) + 8px) max(12px, env(safe-area-inset-right, 0px)) 0 calc(env(safe-area-inset-left, 0px) + 12px + var(--tt-home-w, 0px)); }
 .home .center { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: 0; justify-content: flex-start; max-width: 920px; }
 .scene { position: relative; height: clamp(340px, 62vh, 660px); overflow: hidden; transition: height .5s ease; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -327,9 +326,11 @@ body { background: var(--midnight); }
 @media (max-width: 639px) {
   .cur { --cs: .6; }
   .scene { height: clamp(320px, 46vh, 420px); }
-  .home .foot { font-size: 14px; flex-wrap: wrap; gap: 8px; }
+  .home .foot { flex-wrap: wrap; gap: var(--tt-s1) var(--tt-s2); }
   .home .foot::before, .home .foot::after { display: none; }
 }
+/* 폰 세로: 맨 위 띠가 넓어 간판이 큰 제목과 겹쳐서, 간판은 무대 제목에 맡기고 뺌 */
+@media (max-width: 600px) and (orientation: portrait) { .home .top .brand { visibility: hidden; } }
 .title { position: absolute; z-index: 4; left: 50%; top: 17%; transform: translateX(-50%) rotate(-5deg); width: min(86%, 760px); text-align: center; }
 .home .motto { color: var(--cream); font-family: var(--display); font-weight: 700; letter-spacing: 0;
   font-size: clamp(36px, 7.2vw, 84px); line-height: 1.02; text-shadow: 0 0 22px rgba(255,200,87,.55), 0 4px 0 rgba(120,60,0,.35); }
@@ -340,18 +341,18 @@ body { background: var(--midnight); }
 .home.idle .sub { display: none; }
 .home .center { justify-content: center; }
 /* 시간 고르기 카드 */
-.home .doors { grid-template-columns: 1fr; gap: 14px; position: relative; z-index: 5; margin-top: -26px; }
-.home .door { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; border-radius: 22px;
+.home .doors { grid-template-columns: 1fr; gap: var(--tt-s2); position: relative; z-index: 5; margin-top: -26px; }
+.home .door { flex-direction: row; align-items: center; gap: var(--tt-s2); padding: var(--tt-s2) var(--tt-s3); text-align: left; border-radius: var(--tt-r-board);
   background: linear-gradient(180deg, rgba(64,50,108,.92), rgba(40,31,72,.92));
-  box-shadow: inset 0 0 0 1.5px rgba(175,160,212,.5), 0 10px 30px rgba(0,0,0,.35), 0 0 24px rgba(255,200,87,.08); }
+  box-shadow: inset 0 0 0 2px rgba(175,160,212,.5); }
 .dicon { width: 84px; height: 70px; flex: none; filter: drop-shadow(0 0 10px rgba(255,200,87,.35)); }
 .dtext { display: flex; flex-direction: column; gap: 0; min-width: 0; flex: 1; }
-.home .door .dt { font-size: 19px; color: #fff; }
-.home .door .dm { font-size: 34px; color: var(--gold); line-height: 1.1; }
-.home .door .ds { font-size: 14px; color: #e4ddf6; text-align: left; min-height: 0; margin-top: 2px; }
-.chev { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #fff; font-family: var(--display); font-size: 28px; line-height: 1; padding-bottom: 3px; }
+.home .door .dt { font-size: var(--tt-t1); color: #fff; }
+.home .door .dm { font-size: var(--tt-t3); color: var(--gold); line-height: 1.1; }
+.home .door .ds { font-size: var(--tt-t1); color: #e4ddf6; text-align: left; min-height: 0; margin-top: 2px; }
+.chev { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #fff; }
 /* 바닥 문구 */
-.home .foot { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--lavender); opacity: 1; font-size: 15px; padding: 18px 16px 0; }
+.home .foot { display: flex; align-items: center; justify-content: center; gap: var(--tt-s2); color: var(--lavender); opacity: 1; font-size: var(--tt-t1); padding: var(--tt-s3) var(--tt-s3) 0; }
 .home .foot::before, .home .foot::after { content: ""; flex: 0 1 70px; height: 1px; background: rgba(175,160,212,.4); }
 .home .foot .bar { width: 1px; height: 14px; background: rgba(175,160,212,.5); }
 .home .foot a { color: #fff; }
@@ -368,19 +369,19 @@ body { background: var(--midnight); }
 @keyframes floaty { 50% { transform: translate(6px, -10px); } }
 .sparks { animation: twinkle 2.2s ease-in-out infinite; }
 @media (min-width: 640px) {
-  .home .doors { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .home .doors { grid-template-columns: 1fr 1fr; gap: var(--tt-s3); }
 }
 @media (min-width: 700px) and (min-height: 600px) {
   .home .center { max-width: min(1000px, 100%); padding-top: 0; }
   .home .doors { margin-top: -40px; }
-  .home .door { padding: 20px 22px; }
+  .home .door { padding: var(--tt-s3) var(--tt-s4); }
   .dicon { width: 120px; height: 100px; }
-  .home .door .dt { font-size: 24px; }
-  .home .door .dm { font-size: 48px; }
-  .home .door .ds { font-size: 17px; }
-  .chev { width: 50px; height: 50px; font-size: 34px; }
+  .home .door .dt { font-size: var(--tt-t2); }
+  .home .door .dm { font-size: var(--tt-t4); }
+  .home .door .ds { font-size: var(--tt-t1); }
+  .chev { width: 56px; height: 56px; }
+  .chev .tt-icon { width: 30px; height: 30px; }
   .valance2 { height: 74px; background-size: 190px 74px, 100% 18px; }
-  .home .foot { font-size: 18px; }
 }
 @media (orientation: landscape) and (max-height: 500px) { .scene { height: 62vh; } .home .doors { margin-top: -18px; } }
 @media (prefers-reduced-motion: reduce) { .tw, .rocket, .sparks { animation: none; } .cur { transition: none; } }
@@ -389,16 +390,15 @@ body { background: var(--midnight); }
 .dicon { object-fit: contain; }
 /* 오늘 이미 쓴 시간: 흐리게, 엄마 아빠 확인을 거쳐야 열려요 */
 .home .door.spent { opacity: .55; }
-.chev svg { width: 46%; height: 46%; }
-.timepill { border: 0; font-size: 16px; cursor: pointer; }
+
 /* 타이머 창(멈추기·끄기)과 엄마 아빠 확인 */
 .sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(12,9,30,.74); }
-.sheet .card { width: min(100%, 360px); background: var(--paper); color: var(--ink); border-radius: 26px; padding: 24px 20px 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.sheet .card { width: min(100%, 360px); background: var(--paper); color: var(--ink); border-radius: var(--tt-r-board); padding: var(--tt-s4) var(--tt-s3) var(--tt-s3); display: flex; flex-direction: column; gap: var(--tt-s2); text-align: center; }
 .sheet h3 { margin: 0; font-weight: 400; font-size: 24px; }
-.sheet .note { margin: 0 0 4px; color: var(--muted); font-size: 16px; line-height: 1.35; }
-.sheet .left { margin: 0; font-family: var(--display); font-weight: 700; font-size: 44px; font-variant-numeric: tabular-nums; }
-.sheet .main { border: 0; border-radius: 999px; background: var(--sun); color: var(--ink); font-family: var(--ko); font-size: 21px; padding: 15px; cursor: pointer; }
-.sheet .line { border: 2px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font-family: var(--ko); font-size: 17px; padding: 12px; cursor: pointer; }
+.sheet .note { margin: 0 0 4px; color: var(--muted); font-size: var(--tt-t1); line-height: 1.35; }
+.sheet .left { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--tt-t4); font-variant-numeric: tabular-nums; }
+/* 긴 글씨(잘못 눌렀어요…)는 두 줄로 */
+.sheet .tt-btn { height: auto; min-height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-s1) var(--tt-s3); }
 .sheet .plain { border: 0; background: none; color: var(--muted); font-family: var(--ko); font-size: 16px; padding: 8px; cursor: pointer; }
 .gate-q { margin: 0; font-family: var(--display); font-weight: 700; font-size: 40px; font-variant-numeric: tabular-nums; }
 .gate-a { height: 54px; border-radius: 14px; background: var(--bg); display: grid; place-items: center; font-family: var(--display); font-size: 30px; font-variant-numeric: tabular-nums; }
@@ -419,7 +419,7 @@ body { background: var(--midnight); }
   <div class="top">
     <span class="brand">English TV</span>
     <div class="timers">
-      <button class="timerbtn" id="timerRun" type="button" aria-pressed="true" hidden><span id="timerText"></span></button>
+      <button class="tt-btn timerbtn" id="timerRun" type="button" aria-pressed="true" hidden><span id="timerText"></span></button>
     </div>
   </div>
 
@@ -448,15 +448,15 @@ body { background: var(--midnight); }
     <p class="sub" id="sub"></p>
     <!-- 타이머를 눌러야 시작: 아침 방송(15분, 편성표대로) / 극장(30분, 티켓 3장) -->
     <div class="doors" id="doors">
-      <button class="door" id="goMorning" type="button"><img class="dicon" src="assets/icon-morning.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">아침 방송</span><span class="dm">15분</span><span class="ds" id="morningInfo"></span></span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="door" id="goTheater" type="button"><img class="dicon" src="assets/icon-theater.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">극장</span><span class="dm">30분</span><span class="ds" id="theaterInfo"></span></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="door" id="goMorning" type="button"><img class="dicon" src="assets/icon-morning.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">아침 방송</span><span class="dm">15분</span><span class="ds" id="morningInfo"></span></span><span class="chev" aria-hidden="true"><svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg></span></button>
+      <button class="door" id="goTheater" type="button"><img class="dicon" src="assets/icon-theater.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">극장</span><span class="dm">30분</span><span class="ds" id="theaterInfo"></span></span><span class="chev" aria-hidden="true"><svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg></span></button>
     </div>
     <div class="tickets" id="tickets"></div>
     <!-- 도장판: 티켓 3장의 도장 자리. 끝까지 보면 '다 봤어요', 그만두면 '그만 봤어요' -->
     <div class="stamps" id="stamps" hidden></div>
     <p class="habit" id="habit" hidden>끝까지 보는 습관을 들여요</p>
-    <button class="cta" id="cta" type="button" hidden></button>
-    <button class="undo" id="undo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
+    <button class="tt-btn tt-go cta" id="cta" type="button" hidden></button>
+    <button class="tt-btn tt-bare undo" id="undo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
   </main>
 
   <p class="foot"><span>시간은 유한하고 좋은 것만 골라봐요</span><span class="bar" aria-hidden="true"></span><a href="https://accounts.google.com/ServiceLogin?service=youtube&amp;continue=https%3A%2F%2Fwww.youtube.com%2F" target="_blank" rel="noopener">유튜브 로그인</a></p>
@@ -464,24 +464,21 @@ body { background: var(--midnight); }
 
 <div class="picker" id="picker" hidden>
   <div class="phead">
-    <button class="close" id="pClose" type="button">닫기</button>
+    <button class="tt-btn tt-bare" id="pClose" type="button"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-close"/></svg>닫기</button>
     <div class="tray" id="tray"></div>
-    <button class="ok" id="pOk" type="button" disabled>정했어요</button>
+    <button class="tt-btn tt-go" id="pOk" type="button" disabled><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-check"/></svg>정했어요</button>
   </div>
-  <button class="undo pundo" id="pUndo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
+  <button class="tt-btn tt-bare undo pundo" id="pUndo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
   <nav class="ptabs" id="ptabs" aria-label="묶음"></nav>
   <div class="pbody" id="pbody"></div>
 </div>
 
 <div class="player" id="player" hidden>
   <div class="pbar">
-    <button class="back" id="back" type="button">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      돌아가기
-    </button>
+    <button class="tt-btn tt-go back" id="back" type="button" aria-label="돌아가기"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-back"/></svg><span class="lbl">돌아가기</span></button>
     <div class="now" id="now"></div>
-    <button class="timepill" id="timePill" type="button" hidden><span id="pillText"></span></button>
-    <button class="quit" id="quitBtn" type="button" hidden>그만 볼래요</button>
+    <button class="tt-btn tt-bare timepill" id="timePill" type="button" hidden><span id="pillText"></span></button>
+    <button class="tt-btn quit" id="quitBtn" type="button" hidden>그만 볼래요</button>
   </div>
   <div class="stage"><div class="frame" id="frame"></div></div>
 </div>
@@ -490,7 +487,7 @@ body { background: var(--midnight); }
   <div class="big" id="cheerStamp" aria-hidden="true">다 봤어요</div>
   <h2 id="cheerTitle">끝까지 봤어요!</h2>
   <p id="cheerMsg"></p>
-  <button type="button" id="cheerOk">좋아요</button>
+  <button class="tt-btn tt-go" type="button" id="cheerOk">좋아요</button>
 </div>
 
 <div class="timeup" id="timeUp" hidden>
@@ -505,10 +502,10 @@ body { background: var(--midnight); }
   <div class="card">
     <p class="note">남은 시간</p>
     <p class="left" id="ctlLeft"></p>
-    <button class="main" id="ctlPause" type="button">잠깐 멈추고 나가기</button>
+    <button class="tt-btn tt-go" id="ctlPause" type="button">잠깐 멈추고 나가기</button>
     <p class="note">남은 시간은 그대로 있어요. 돌아와서 이어 봐요.</p>
-    <button class="line" id="ctlStop" type="button">타이머 끄기</button>
-    <button class="plain" id="ctlClose" type="button">계속 볼래요</button>
+    <button class="tt-btn" id="ctlStop" type="button">타이머 끄기</button>
+    <button class="tt-btn tt-bare" id="ctlClose" type="button">계속 볼래요</button>
   </div>
 </div>
 
@@ -737,7 +734,7 @@ function renderHome(justId) {
     const u = usedToday();
     [["#goMorning", "morning"], ["#goTheater", "theater"]].forEach(([id, k]) => {
       $(id).classList.toggle("spent", !!u[k]);
-      $(id + " .chev").innerHTML = u[k] ? LOCK : "›";
+      $(id + " .chev").innerHTML = u[k] ? LOCK : NEXT;
     });
     const k = todayKey();
     $("#motto").innerHTML = m === "morning" ? "아침 방송<br>시작했어요" : "To infinity<br>and beyond!";
@@ -761,7 +758,7 @@ function renderHome(justId) {
   }).join("");
   $("#tickets").innerHTML = [0, 1, 2].map(i => {
     const v = items[i];
-    if (!v) return `<button class="ticket empty" type="button" data-i="${i}">골라 담기</button>`;
+    if (!v) return `<button class="ticket empty" type="button" data-i="${i}"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-plus"/></svg>골라 담기</button>`;
     const p = prog[v.id] || {}, done = isDone(v);
     const pct = v.sec ? Math.min(100, Math.round((p.pos || 0) / v.sec * 100)) : 0;
     return `<button class="ticket${done ? " done" : ""}${justId === v.id ? " just" : ""}" type="button" data-i="${i}">
@@ -854,7 +851,7 @@ function renderTray() {
 function vidCard(v, withCh) {
   const i = basket.items.findIndex(b => b.id === v.id);
   return `<button class="vid${i >= 0 ? " picked" : ""}" type="button" data-id="${v.id}" style="--c:${SLOT_COLORS[i] || ""}">
-    <span class="vthumb"><img src="${thumb(v.id)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="dur">${mmss(v.sec)}</span></span>
+    <span class="vthumb"><img src="${thumb(v.id)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="dur">${mmss(v.sec)}</span><svg class="tt-icon vcheck" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-check"/></svg></span>
     <span class="vt">${esc(v.title)}</span>
     ${withCh ? `<span class="vch">${esc(v.ch)}</span>` : ""}
   </button>`;
@@ -869,7 +866,7 @@ function renderPicker() {
   const tabs = [{ key: "series", label: "아침 방송 이어 보기", color: "#c27c00" }, ...GROUPS, { key: "again", label: "다시 보기", color: "#1c2b4b" }];
   if (!tabs.some(t => t.key === ptab)) ptab = "words";
   $("#ptabs").innerHTML = tabs.map(g =>
-    `<button class="ptab" type="button" data-k="${g.key}" style="--g:${g.color}" aria-pressed="${g.key === ptab}">${g.label}</button>`).join("");
+    `<button class="tt-btn ptab" type="button" data-k="${g.key}" style="--g:${g.color}" aria-pressed="${g.key === ptab}">${g.label}</button>`).join("");
   const body = $("#pbody");
   if (ptab === "series") {
     // 시리즈마다 아침 방송에서 다음에 나올 영상들(보던 화가 맨 앞)
@@ -1109,7 +1106,8 @@ let pausedLeft = +store.get("pausedLeft", 0) || 0;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 function usedToday() { const u = store.get("used", {}); return u && u.d === today() ? u : { d: today() }; }
 function markUsed(m, on) { const u = usedToday(); u[m] = on; store.set("used", u); }
-const LOCK = '<svg viewBox="0 0 24 24" aria-label="잠김"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>';
+const LOCK = '<svg class="tt-icon" role="img" aria-label="잠김"><use href="/kids-hub/shared/icons.svg#i-lock"/></svg>';
+const NEXT = '<svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg>';
 function cancelTimer() {
   timerEnd = 0; pausedLeft = 0; mode = null;
   store.set("timerEnd", null); store.set("pausedLeft", null); store.set("mode", null);
@@ -1214,7 +1212,7 @@ addEventListener("tt:pause", () => { try { player && player.pauseVideo && player
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-16-4";
+const BUILD = "2026-12-16-5";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
   try {

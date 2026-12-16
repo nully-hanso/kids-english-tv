@@ -977,7 +977,7 @@ function startPlayer(v) {
 }
 function plainPlayer(v) {
   if ($("#player").hidden) return;
-  $("#frame").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${startAt(v)}"
+  $("#frame").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${startAt(v)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
     title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
 // 1초마다: 실제로 본 시간 세기, 위치 저장, 다른 영상으로 빠지면 되돌리기
@@ -1077,7 +1077,7 @@ document.addEventListener("visibilitychange", () => {
   if (!player || $("#player").hidden) { resumeOnReturn = false; return; }
   if (document.hidden) {
     const st = playerState();
-    resumeOnReturn = st === 1 || st === 3 || (st === 2 && Date.now() - pausedAt < 3000);
+    resumeOnReturn = !document.querySelector(".tt-veil") && (st === 1 || st === 3 || (st === 2 && Date.now() - pausedAt < 3000));
   } else if (resumeOnReturn) {
     resumeOnReturn = false;
     [500, 1500, 3000].forEach(ms => setTimeout(() => {
@@ -1087,8 +1087,14 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ---------- 타이머 (아침 15분, 오후 30분) ----------
-   끝나는 시각을 저장하므로 앱을 닫았다 열어도 이어집니다. 시간이 다 되면 '여기까지' 화면(3초 꾹 눌러야 닫힘). */
+   화면을 보고 있을 때만 흘러요. timerEnd > 0: 끝나는 시각(흐르는 중), < 0: -남은 ms(자리를 비워 멈춤: 화면을 떠남·틈틈의 세계 쉬기 창).
+   예전 버전이 남긴 양수 timerEnd도 그대로 읽혀요. 시간이 다 되면 '여기까지' 화면(3초 꾹 눌러야 닫힘). */
 let timerEnd = +store.get("timerEnd", 0) || 0;
+const leftOf = (end, now) => end > 0 ? end - now : -end;
+console.assert(leftOf(-5000, 1e12) === 5000 && leftOf(1e12 + 5000, 1e12) === 5000 && leftOf(-leftOf(1e12 + 7000, 1e12), 0) === 7000, "timer left math");
+const setEnd = v => { timerEnd = v; store.set("timerEnd", v || null); };
+function freeze() { if (timerEnd > 0) { tick(); if (timerEnd > 0) setEnd(-leftOf(timerEnd, Date.now())); } }
+function thaw() { if (timerEnd < 0 && !document.hidden && !document.querySelector(".tt-veil")) setEnd(Date.now() - timerEnd); }
 let timeUp = String(store.get("timeUp", "0")) === "1";
 let timerMin = +store.get("timerMin", 30) || 30;
 let mode = store.get("mode", null);   // "morning" | "theater"
@@ -1120,7 +1126,7 @@ function startTimer(min, m) {
 }
 function pauseTimer() {
   if (!timerEnd) return;
-  pausedLeft = Math.max(1000, timerEnd - Date.now()); timerEnd = 0;
+  pausedLeft = Math.max(1000, leftOf(timerEnd, Date.now())); timerEnd = 0;
   store.set("pausedLeft", pausedLeft); store.set("timerEnd", null);
   $("#ctl").hidden = true; closePlayer(); $("#picker").hidden = true; tick(); renderHome();
 }
@@ -1132,10 +1138,11 @@ function resumeTimer() {
   if (mode === "morning") playMorning(); else if (!basket.locked) openPicker();
 }
 function tick() {
-  const left = timerEnd ? timerEnd - Date.now() : 0;
+  thaw();
+  const left = timerEnd ? leftOf(timerEnd, Date.now()) : 0;
   if (timerEnd && left <= 0) { timerEnd = 0; store.set("timerEnd", null); timeUp = true; store.set("timeUp", "1"); $("#ctl").hidden = true; }
   const on = !!timerEnd;
-  if (on !== wasOn) { wasOn = on; if (!on && !pausedLeft) { mode = null; store.set("mode", null); } renderHome(); }
+  if (on !== wasOn) { wasOn = on; if (!on && !pausedLeft && !timeUp) { mode = null; store.set("mode", null); } renderHome(); }
   if (!$("#undo").hidden && !inGrace()) $("#undo").hidden = true;
   $("#timerRun").hidden = !on && !pausedLeft;
   $("#timerRun").setAttribute("aria-pressed", on ? "true" : "false");
@@ -1144,6 +1151,8 @@ function tick() {
   if (!$("#ctl").hidden && on) $("#ctlLeft").textContent = mmss(Math.ceil(left / 1000));
   $("#timePill").hidden = !on;
   if (on) $("#pillText").textContent = mmss(Math.ceil(left / 1000));
+  // 틈틈의 세계(tt.js)는 이 표시가 있는 동안 노는 시간으로 세지 않아요: '여기까지'·잠깐 멈춤 화면(재생 없음)
+  document.documentElement.toggleAttribute("data-tt-idle", timeUp || !!pausedLeft);
   if (timeUp && $("#timeUp").hidden) {
     closePlayer(); $("#picker").hidden = true;
     $("#timeUpMsg").textContent = timerMin + "분 동안 잘 봤어요";
@@ -1155,7 +1164,7 @@ function openCtl() {
   if (pausedLeft) return resumeTimer();
   if (!timerEnd) return;
   $("#ctlStop").textContent = inGrace() ? "잘못 눌렀어요. 시간 다시 고르기" : "타이머 끄기 (엄마 아빠)";
-  $("#ctlLeft").textContent = mmss(Math.ceil((timerEnd - Date.now()) / 1000));
+  $("#ctlLeft").textContent = mmss(Math.ceil(leftOf(timerEnd, Date.now()) / 1000));
   $("#ctl").hidden = false;
 }
 $("#timerRun").addEventListener("click", openCtl);
@@ -1192,17 +1201,20 @@ $("#gateCancel").addEventListener("click", () => { $("#gate").hidden = true; gat
 let holdT = null; const hold = $("#holdBtn");
 hold.addEventListener("pointerdown", e => {
   e.preventDefault(); hold.classList.add("holding");
-  holdT = setTimeout(() => { holdEnd(); timeUp = false; store.set("timeUp", null); $("#timeUp").hidden = true; }, 3000);
+  holdT = setTimeout(() => { holdEnd(); timeUp = false; store.set("timeUp", null); mode = null; store.set("mode", null); $("#timeUp").hidden = true; tick(); }, 3000);
 });
 function holdEnd() { clearTimeout(holdT); holdT = null; hold.classList.remove("holding"); }
 ["pointerup", "pointerleave", "pointercancel"].forEach(ev => hold.addEventListener(ev, holdEnd));
 hold.addEventListener("contextmenu", e => e.preventDefault());
 setInterval(tick, 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) freeze(); else tick(); });
+addEventListener("pagehide", freeze);
+// 틈틈의 세계가 쉬기·묻기 창을 띄우면: 영상 멈추고 타이머도 멈춤(창이 닫히면 tick이 다시 흐르게 함)
+addEventListener("tt:pause", () => { try { player && player.pauseVideo && player.pauseVideo(); } catch {} freeze(); });
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-16-3";
+const BUILD = "2026-12-16-4";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
   try {
@@ -1228,6 +1240,5 @@ fetch("stage.json?b=" + BUILD, { cache: "no-store" }).then(r => r.ok ? r.json() 
 renderHome();
 tick();
 </script>
-<script src="backup.js" data-app="english-tv" defer></script>
 </body>
 </html>

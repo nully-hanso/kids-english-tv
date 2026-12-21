@@ -66,10 +66,6 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   border: 5px dotted var(--bulb); border-radius: 12px; padding: 4px 12px;
   text-shadow: 0 0 10px rgba(255,211,107,.6); filter: drop-shadow(0 0 4px rgba(255,211,107,.45));
 }
-.timers { margin-left: auto; display: flex; gap: 6px; }
-/* 남은 시간: 공통 버튼, 무대 그림 위라 바탕을 살짝 깔아요 */
-.timerbtn { height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s3) 2px; font-variant-numeric: tabular-nums;
-  background: color-mix(in srgb, var(--tt-bg) 72%, transparent); }
 
 .center {
   flex: 1; width: 100%; max-width: 460px; margin: 0 auto;
@@ -139,19 +135,6 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .ticket.holding::after { content: ""; position: absolute; inset: 0; background: rgba(242,84,91,.25); transform-origin: left; animation: fill 3s linear forwards; }
 @keyframes fill { from { transform: scaleX(0); } }
 
-.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.door {
-  border: 0; border-radius: 20px; padding: 18px 10px 16px; cursor: pointer; color: #fff;
-  background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14);
-  display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform .12s ease;
-}
-.door:active { transform: scale(.97); }
-.door .dt { font-size: 21px; }
-.door .dm { font-family: var(--display); font-weight: 700; font-size: 34px; color: var(--bulb); line-height: 1.15; }
-.door .ds { font-size: 14px; color: var(--dim); text-align: center; line-height: 1.3; min-height: 2.6em; margin-top: 4px; }
-/* 타이머 전에는 막이 반쯤 닫혀 있다가, 누르면 열려요 */
-.theater::before, .theater::after { transition: width .9s cubic-bezier(.5,0,.2,1); }
-.home.idle .theater::before, .home.idle .theater::after { width: 17%; }
 .stamps { display: flex; justify-content: center; gap: 18px; margin-top: 26px; }
 .spot {
   width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; text-align: center;
@@ -162,9 +145,9 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .habit { text-align: center; color: var(--dim); font-size: var(--tt-t1); margin: var(--tt-s2) 0 0; }
 /* 이 화면의 주 버튼 하나(tt-go, 빨강) */
 .cta { display: flex; width: fit-content; margin: var(--tt-s4) auto 0; }
-.undo { display: flex; width: fit-content; margin: var(--tt-s3) auto 0; height: var(--tt-tap); padding: 0 var(--tt-s3) 2px;
+/* 엄마 아빠만 쓰는 버튼: 주 버튼이 아니라 작게 */
+.reopen { display: flex; width: fit-content; margin: var(--tt-s3) auto 0; height: var(--tt-tap); padding: 0 var(--tt-s3) 2px;
   color: var(--tt-dim); font-size: var(--tt-t1); text-decoration: underline; text-underline-offset: 4px; }
-.pundo { margin: 0 auto; flex: none; }
 .foot { text-align: center; color: var(--dim); font-size: var(--tt-t1); margin: 0; opacity: .8; }
 .foot a { color: var(--dim); }
 @media (orientation: landscape) and (min-width: 700px) {
@@ -185,7 +168,6 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   .center { max-width: min(880px, 100%); padding: 24px 0 32px; }
   .theater { padding: 0 64px; }
   .theater::before, .theater::after { width: 60px; }
-  .home.idle .theater::before, .home.idle .theater::after { width: 21%; }
   .valance { top: -18px; height: 32px; background:
       radial-gradient(circle at 50% 0, var(--velvet) 16px, transparent 17px) 0 8px / 34px 24px repeat-x,
       linear-gradient(var(--velvet), var(--velvet)) 0 0 / 100% 12px no-repeat; }
@@ -193,11 +175,6 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   .motto { font-size: clamp(54px, 7vw, 84px); }
   .motto-ko { font-size: 22px; margin-top: 14px; }
   .sub { font-size: 22px; margin: 34px 0 24px; }
-  .doors { gap: 24px; }
-  .door { padding: 30px 16px 26px; border-radius: 26px; }
-  .door .dt { font-size: 28px; }
-  .door .dm { font-size: 58px; }
-  .door .ds { font-size: 18px; }
   .ticket { min-height: 132px; }
   .stamp { font-size: 22px; }
   .stamps { gap: 28px; margin-top: 32px; }
@@ -206,21 +183,21 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 @media (orientation: portrait) and (min-width: 700px) {
   .center { max-width: min(720px, 100%); }
   .ticket .stub { width: 32%; }
-  .home:not(.idle) .screen { padding: 30px 24px 24px; }
-  .home:not(.idle) .motto { font-size: clamp(44px, 6.4vw, 60px); }
-  .home:not(.idle) .sub { margin: 26px 0 18px; }
+  .home .screen { padding: 30px 24px 24px; }
+  .home .motto { font-size: clamp(44px, 6.4vw, 60px); }
+  .home .sub { margin: 26px 0 18px; }
 }
 @media (orientation: landscape) and (min-width: 700px) and (min-height: 600px) {
   .center { max-width: min(1000px, 100%); }
   .ticket.empty { min-height: 200px; }
   /* 극장이 열리면 스크린을 줄여 티켓과 도장판이 한 화면에 들어오게 */
-  .home:not(.idle) .center { padding-top: 18px; }
-  .home:not(.idle) .screen { padding: 20px 24px 16px; }
-  .home:not(.idle) .motto { font-size: clamp(38px, 4.4vw, 54px); }
-  .home:not(.idle) .motto-ko { font-size: 18px; margin-top: 8px; }
-  .home:not(.idle) .sub { margin: 24px 0 18px; }
-  .home:not(.idle) .ticket .stub { padding: 12px 16px 8px; }
-  .home:not(.idle) .stamps { margin-top: 22px; }
+  .home .center { padding-top: 18px; }
+  .home .screen { padding: 20px 24px 16px; }
+  .home .motto { font-size: clamp(38px, 4.4vw, 54px); }
+  .home .motto-ko { font-size: 18px; margin-top: 8px; }
+  .home .sub { margin: 24px 0 18px; }
+  .home .ticket .stub { padding: 12px 16px 8px; }
+  .home .stamps { margin-top: 22px; }
 }
 @media (orientation: landscape) and (max-height: 500px) { .center { padding-top: 22px; } .screen { padding: 18px 16px 14px; } .sub { margin: 20px 0 14px; } }
 
@@ -276,32 +253,25 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .pbar .quit { background: none; color: var(--tt-ink); }   /* .quit은 도장에도 쓰여서 여기서만 덮어써요 */
 @media (max-width: 600px) { .pbar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pbar .back { width: var(--tt-tap); padding: 0; } }
 .now { color: #fff; font-family: var(--display); font-size: var(--tt-t1); font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.timepill { font-family: var(--display); font-variant-numeric: tabular-nums; }
 .quit { flex: none; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; padding: 8px 14px; font-family: var(--ko); font-size: 16px; cursor: pointer; }
 .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .frame { width: 100%; aspect-ratio: 16 / 9; flex: none; }
 .frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; }
 
-/* 다 봤어요 / 시간 끝 */
-.cheer, .timeup {
+/* 다 봤어요 */
+.cheer {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 16px; padding: 24px; text-align: center;
 }
 .cheer { background: var(--bg); }
-.cheer h2, .timeup h2 { font-family: var(--ko); font-weight: 400; font-size: var(--tt-t4); margin: 0; }
+.cheer h2 { font-family: var(--ko); font-weight: 400; font-size: var(--tt-t4); margin: 0; }
 .cheer p { margin: 0; font-size: var(--tt-t2); color: var(--muted); }
 .cheer .big { width: 124px; height: 124px; border-radius: 50%; border: 6px solid var(--coral); color: var(--coral); display: grid; place-items: center; font-family: var(--ko); font-size: 25px; transform: rotate(-12deg); animation: stamp2 .5s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes stamp2 { from { transform: rotate(-12deg) scale(2.4); opacity: 0; } }
 .cheer .tt-btn { margin-top: var(--tt-s2); }
-.timeup { background: var(--ink); color: #fff; z-index: 50; }
-.timeup .moon { width: 110px; height: 110px; }
-.timeup p { margin: 0; font-size: var(--tt-t2); color: #c3cde6; }
-.hold { position: relative; overflow: hidden; margin-top: 24px; border: 2px solid rgba(255,255,255,.35); border-radius: 999px; background: transparent; color: #c3cde6; padding: 12px 22px; font-family: var(--ko); font-size: 17px; cursor: pointer; -webkit-touch-callout: none; touch-action: none; }
-.hold::before { content: ""; position: absolute; inset: 0; background: rgba(255,196,61,.45); transform: scaleX(0); transform-origin: left; z-index: -1; }
-.hold.holding::before { transform: scaleX(1); transition: transform 3s linear; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticket, .ticket.just .stamp, .cheer .big, .tray.shake, .ticket.holding::after, .theater::before, .theater::after, .door { transition: none; animation: none; }
+  .ticket, .ticket.just .stamp, .cheer .big, .tray.shake, .ticket.holding::after, .theater::before, .theater::after { transition: none; animation: none; }
 }
 
 /* ===== 무대(2026-11-23 시안 반영): 막이 묶인 극장 너머로 동화·우주·자연·과학의 세계 ===== */
@@ -338,19 +308,7 @@ body { background: var(--midnight); }
   text-shadow: 0 2px 10px rgba(0,0,0,.45); }
 .home .motto-ko::after { content: ""; display: block; width: 62%; height: 4px; margin: 4px auto 0; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 .home .sub { margin: 4px 0 18px; color: var(--lavender); }
-.home.idle .sub { display: none; }
 .home .center { justify-content: center; }
-/* 시간 고르기 카드 */
-.home .doors { grid-template-columns: 1fr; gap: var(--tt-s2); position: relative; z-index: 5; margin-top: -26px; }
-.home .door { flex-direction: row; align-items: center; gap: var(--tt-s2); padding: var(--tt-s2) var(--tt-s3); text-align: left; border-radius: var(--tt-r-board);
-  background: linear-gradient(180deg, rgba(64,50,108,.92), rgba(40,31,72,.92));
-  box-shadow: inset 0 0 0 2px rgba(175,160,212,.5); }
-.dicon { width: 84px; height: 70px; flex: none; filter: drop-shadow(0 0 10px rgba(255,200,87,.35)); }
-.dtext { display: flex; flex-direction: column; gap: 0; min-width: 0; flex: 1; }
-.home .door .dt { font-size: var(--tt-t1); color: #fff; }
-.home .door .dm { font-size: var(--tt-t3); color: var(--gold); line-height: 1.1; }
-.home .door .ds { font-size: var(--tt-t1); color: #e4ddf6; text-align: left; min-height: 0; margin-top: 2px; }
-.chev { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #fff; }
 /* 바닥 문구 */
 .home .foot { display: flex; align-items: center; justify-content: center; gap: var(--tt-s2); color: var(--lavender); opacity: 1; font-size: var(--tt-t1); padding: var(--tt-s3) var(--tt-s3) 0; }
 .home .foot::before, .home .foot::after { content: ""; flex: 0 1 70px; height: 1px; background: rgba(175,160,212,.4); }
@@ -368,37 +326,20 @@ body { background: var(--midnight); }
 .rocket { animation: floaty 4s ease-in-out infinite; }
 @keyframes floaty { 50% { transform: translate(6px, -10px); } }
 .sparks { animation: twinkle 2.2s ease-in-out infinite; }
-@media (min-width: 640px) {
-  .home .doors { grid-template-columns: 1fr 1fr; gap: var(--tt-s3); }
-}
 @media (min-width: 700px) and (min-height: 600px) {
   .home .center { max-width: min(1000px, 100%); padding-top: 0; }
-  .home .doors { margin-top: -40px; }
-  .home .door { padding: var(--tt-s3) var(--tt-s4); }
-  .dicon { width: 120px; height: 100px; }
-  .home .door .dt { font-size: var(--tt-t2); }
-  .home .door .dm { font-size: var(--tt-t4); }
-  .home .door .ds { font-size: var(--tt-t1); }
-  .chev { width: 56px; height: 56px; }
-  .chev .tt-icon { width: 30px; height: 30px; }
   .valance2 { height: 74px; background-size: 190px 74px, 100% 18px; }
 }
-@media (orientation: landscape) and (max-height: 500px) { .scene { height: 62vh; } .home .doors { margin-top: -18px; } }
+@media (orientation: landscape) and (max-height: 500px) { .scene { height: 62vh; } }
 @media (prefers-reduced-motion: reduce) { .tw, .rocket, .sparks { animation: none; } .cur { transition: none; } }
 .title::before { content: ""; position: absolute; z-index: -1; inset: -28% -12%; background: radial-gradient(closest-side, rgba(16,10,46,.72), rgba(16,10,46,.35) 60%, transparent); border-radius: 50%; }
 .home .motto { text-shadow: 0 0 18px rgba(255,200,87,.55), 0 3px 0 rgba(90,40,0,.55), 0 6px 18px rgba(0,0,0,.6); }
-.dicon { object-fit: contain; }
-/* 오늘 이미 쓴 시간: 흐리게, 엄마 아빠 확인을 거쳐야 열려요 */
-.home .door.spent { opacity: .55; }
 
-/* 타이머 창(멈추기·끄기)과 엄마 아빠 확인 */
+/* 엄마 아빠 확인 */
 .sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(12,9,30,.74); }
 .sheet .card { width: min(100%, 360px); background: var(--paper); color: var(--ink); border-radius: var(--tt-r-board); padding: var(--tt-s4) var(--tt-s3) var(--tt-s3); display: flex; flex-direction: column; gap: var(--tt-s2); text-align: center; }
 .sheet h3 { margin: 0; font-weight: 400; font-size: 24px; }
 .sheet .note { margin: 0 0 4px; color: var(--muted); font-size: var(--tt-t1); line-height: 1.35; }
-.sheet .left { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--tt-t4); font-variant-numeric: tabular-nums; }
-/* 긴 글씨(잘못 눌렀어요…)는 두 줄로 */
-.sheet .tt-btn { height: auto; min-height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-s1) var(--tt-s3); }
 .sheet .plain { border: 0; background: none; color: var(--muted); font-family: var(--ko); font-size: 16px; padding: 8px; cursor: pointer; }
 .gate-q { margin: 0; font-family: var(--display); font-weight: 700; font-size: 40px; font-variant-numeric: tabular-nums; }
 .gate-a { height: 54px; border-radius: 14px; background: var(--bg); display: grid; place-items: center; font-family: var(--display); font-size: 30px; font-variant-numeric: tabular-nums; }
@@ -418,9 +359,6 @@ body { background: var(--midnight); }
 <div class="home" id="home">
   <div class="top">
     <span class="brand">English TV</span>
-    <div class="timers">
-      <button class="tt-btn timerbtn" id="timerRun" type="button" aria-pressed="true" hidden><span id="timerText"></span></button>
-    </div>
   </div>
 
   <section class="scene" id="scene">
@@ -446,17 +384,13 @@ body { background: var(--midnight); }
 
   <main class="center">
     <p class="sub" id="sub"></p>
-    <!-- 타이머를 눌러야 시작: 아침 방송(15분, 편성표대로) / 극장(30분, 티켓 3장) -->
-    <div class="doors" id="doors">
-      <button class="door" id="goMorning" type="button"><img class="dicon" src="assets/icon-morning.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">아침 방송</span><span class="dm">15분</span><span class="ds" id="morningInfo"></span></span><span class="chev" aria-hidden="true"><svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg></span></button>
-      <button class="door" id="goTheater" type="button"><img class="dicon" src="assets/icon-theater.webp" alt="" aria-hidden="true"><span class="dtext"><span class="dt">극장</span><span class="dm">30분</span><span class="ds" id="theaterInfo"></span></span><span class="chev" aria-hidden="true"><svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg></span></button>
-    </div>
+    <!-- 주소로 들어와요: ?m=morning 아침 방송(하루 한 편), ?m=theater 극장(티켓 3장). 시간은 틈틈의 세계가 맡아요 -->
     <div class="tickets" id="tickets"></div>
     <!-- 도장판: 티켓 3장의 도장 자리. 끝까지 보면 '다 봤어요', 그만두면 '그만 봤어요' -->
     <div class="stamps" id="stamps" hidden></div>
     <p class="habit" id="habit" hidden>끝까지 보는 습관을 들여요</p>
     <button class="tt-btn tt-go cta" id="cta" type="button" hidden></button>
-    <button class="tt-btn tt-bare undo" id="undo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
+    <button class="tt-btn tt-bare reopen" id="reopen" type="button" hidden>엄마 아빠: 한 번 더 열기</button>
   </main>
 
   <p class="foot"><span>시간은 유한하고 좋은 것만 골라봐요</span><span class="bar" aria-hidden="true"></span><a href="https://accounts.google.com/ServiceLogin?service=youtube&amp;continue=https%3A%2F%2Fwww.youtube.com%2F" target="_blank" rel="noopener">유튜브 로그인</a></p>
@@ -468,7 +402,6 @@ body { background: var(--midnight); }
     <div class="tray" id="tray"></div>
     <button class="tt-btn tt-go" id="pOk" type="button" disabled><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-check"/></svg>정했어요</button>
   </div>
-  <button class="tt-btn tt-bare undo pundo" id="pUndo" type="button" hidden>잘못 눌렀나요? 시간 다시 고르기</button>
   <nav class="ptabs" id="ptabs" aria-label="묶음"></nav>
   <div class="pbody" id="pbody"></div>
 </div>
@@ -477,7 +410,6 @@ body { background: var(--midnight); }
   <div class="pbar">
     <button class="tt-btn tt-go back" id="back" type="button" aria-label="돌아가기"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-back"/></svg><span class="lbl">돌아가기</span></button>
     <div class="now" id="now"></div>
-    <button class="tt-btn tt-bare timepill" id="timePill" type="button" hidden><span id="pillText"></span></button>
     <button class="tt-btn quit" id="quitBtn" type="button" hidden>그만 볼래요</button>
   </div>
   <div class="stage"><div class="frame" id="frame"></div></div>
@@ -488,25 +420,6 @@ body { background: var(--midnight); }
   <h2 id="cheerTitle">끝까지 봤어요!</h2>
   <p id="cheerMsg"></p>
   <button class="tt-btn tt-go" type="button" id="cheerOk">좋아요</button>
-</div>
-
-<div class="timeup" id="timeUp" hidden>
-  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#ffc43d"/><circle cx="17" cy="5" r="1.2" fill="#fff"/><circle cx="20.5" cy="9" r=".8" fill="#fff"/></svg>
-  <h2>오늘 영상은 여기까지!</h2>
-  <p id="timeUpMsg">영상 잘 봤어요</p>
-  <button class="hold" id="holdBtn" type="button">엄마 아빠가 3초 꾹 누르면 닫혀요</button>
-</div>
-
-<!-- 타이머를 누르면: 잠깐 멈추기(남은 시간 그대로) / 끄기(엄마 아빠 확인) -->
-<div class="sheet" id="ctl" hidden>
-  <div class="card">
-    <p class="note">남은 시간</p>
-    <p class="left" id="ctlLeft"></p>
-    <button class="tt-btn tt-go" id="ctlPause" type="button">잠깐 멈추고 나가기</button>
-    <p class="note">남은 시간은 그대로 있어요. 돌아와서 이어 봐요.</p>
-    <button class="tt-btn" id="ctlStop" type="button">타이머 끄기</button>
-    <button class="tt-btn tt-bare" id="ctlClose" type="button">계속 볼래요</button>
-  </div>
 </div>
 
 <!-- 엄마 아빠 확인: 곱셈 문제를 맞혀야 열려요 -->
@@ -642,6 +555,13 @@ let basket = store.get("basket", { items: [], locked: false });
 let prog = store.get("prog", {});
 let history = store.get("history", []);
 const saveBasket = () => store.set("basket", basket);
+// 어느 쪽으로 들어왔는지는 주소가 정해요(?m=morning | ?m=theater, 없으면 극장). 틈틈의 세계가 읽을 수 있게 저장
+const mode = new URLSearchParams(location.search).get("m") === "morning" ? "morning" : "theater";
+store.set("mode", mode);
+/* 하루 기록: 아침 방송 한 편, 극장 티켓 3장을 다 봤는지. 날짜가 바뀌면 새로 */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function usedToday() { const u = store.get("used", {}); return u && u.d === today() ? u : { d: today() }; }
+function markUsed(m, on) { const u = usedToday(); u[m] = on; store.set("used", u); }
 let POOL = [], SERIES_EPS = {};
 
 fetch("pool.json", { cache: "no-cache" }).then(r => r.json())
@@ -649,7 +569,7 @@ fetch("pool.json", { cache: "no-cache" }).then(r => r.json())
   .catch(() => {});
 
 /* ---------- 아침 방송 ----------
-   오늘 요일의 시리즈를 이어서 틀어요. 한 화가 끝나면 다음 화, 15분이 되면 멈추고 다음 방송에 그 자리부터. */
+   오늘 요일의 시리즈에서 하루 한 편. 보다 나가면 다음에 그 자리부터, 끝나면 내일 다음 화. */
 let sprog = store.get("sprog", {});   // { A: { i: 몇 번째 화, pos }, B: { seen: [본 영상], cur, pos } }
 const todayKey = () => { const d = new Date().getDay(); return Object.keys(SERIES).find(k => SERIES[k].days.includes(d)) || "A"; };
 function episodes(k) {
@@ -698,58 +618,34 @@ function syncSeries(id) {
 }
 function epLabel(k, n) { const s = SERIES[k]; return `${s.label}: ${s.name}${n && n.no ? ` ${n.no}화` : ""}`; }
 function playMorning() {
-  if (timeUp || mode !== "morning" || !timerEnd) return;
+  if (usedToday().morning) return;
   const k = todayKey(), n = nextEp(k);
   if (!n) { alert("방송을 불러오는 중이에요. 잠시 뒤에 다시 눌러 주세요."); return; }
   if (!SERIES[k].lists) { sprog[k] = { ...(sprog[k] || {}), cur: n.ep.id }; store.set("sprog", sprog); }
   playVideo({ ...n.ep, series: k, no: n.no });
 }
-function onEpisodeEnd() {
-  const k = cur.series; advanceEp(k);
-  const n = nextEp(k); if (!n) return closePlayer();
-  if (!SERIES[k].lists) { sprog[k].cur = n.ep.id; store.set("sprog", sprog); }
-  cur = { ...n.ep, series: k, no: n.no }; lastT = 0;
-  $("#now").textContent = cur.title;
-  try { player.loadVideoById(cur.id, 0); } catch {}
-}
+function onEpisodeEnd() { advanceEp(cur.series); markUsed("morning", true); closePlayer(); }
 
 /* ---------- 첫 화면 ---------- */
 // 다 봤거나(done) 그만뒀으면(quit) 그 티켓은 쓴 것
 const isDone = v => !!(v && prog[v.id] && (prog[v.id].done || prog[v.id].quit));
 const isQuit = v => !!(v && prog[v.id] && prog[v.id].quit);
 function renderHome(justId) {
-  const m = timerEnd ? mode : null;
-  $("#home").classList.toggle("idle", !m && !pausedLeft);
-  $("#home").classList.toggle("th", m === "theater");
-  $("#undo").hidden = !inGrace();
-  $("#doors").hidden = !!m || !!pausedLeft;
-  $("#tickets").hidden = $("#stamps").hidden = $("#habit").hidden = m !== "theater";
-  if (pausedLeft) {   // 잠깐 멈춘 동안: 이어 보기만
-    $("#motto").innerHTML = "잠깐<br>멈췄어요"; $("#mottoKo").hidden = true;
-    $("#sub").textContent = `${mode === "morning" ? "아침 방송" : "극장"} 시간이 ${Math.ceil(pausedLeft / 60000)}분 남았어요`;
-    $("#cta").hidden = false; $("#cta").textContent = "이어서 보기";
-    return;
-  }
-  if (m !== "theater") {
-    const u = usedToday();
-    [["#goMorning", "morning"], ["#goTheater", "theater"]].forEach(([id, k]) => {
-      $(id).classList.toggle("spent", !!u[k]);
-      $(id + " .chev").innerHTML = u[k] ? LOCK : NEXT;
-    });
+  const u = usedToday(), items = basket.items, doneN = items.filter(isDone).length;
+  const over = mode === "morning" ? !!u.morning : !!u.theater && basket.locked && doneN === 3;   // 오늘 몫을 다 봄
+  // 틈틈의 세계(tt.js)는 이 표시가 있는 동안 노는 시간으로 세지 않아요(다 본 화면: 재생 없음)
+  document.documentElement.toggleAttribute("data-tt-idle", over);
+  $("#home").classList.toggle("th", mode === "theater");
+  $("#reopen").hidden = !over;
+  $("#tickets").hidden = $("#stamps").hidden = $("#habit").hidden = mode !== "theater";
+  if (mode === "morning") {
     const k = todayKey();
-    $("#motto").innerHTML = m === "morning" ? "아침 방송<br>시작했어요" : "To infinity<br>and beyond!";
-    $("#mottoKo").hidden = m === "morning";
-    $("#morningInfo").textContent = epLabel(k, nextEp(k));
-    const left = basket.items.filter(v => !isDone(v)).length;
-    $("#theaterInfo").textContent = basket.locked && left ? `티켓 ${left}장 남았어요` : "영상 3개 골라 보기";
-    if (u.morning) $("#morningInfo").textContent = "오늘은 다 봤어요";
-    if (u.theater) $("#theaterInfo").textContent = "오늘은 다 봤어요";
-    $("#sub").textContent = m === "morning" ? epLabel(k, nextEp(k)) : "어떤 시간으로 시작할까요?";
-    $("#cta").hidden = m !== "morning"; $("#cta").textContent = "방송 이어 보기";
+    $("#motto").innerHTML = "아침 방송"; $("#mottoKo").hidden = true;
+    $("#sub").textContent = over ? "오늘 방송은 다 봤어요 · 내일 또 만나요" : epLabel(k, nextEp(k));
+    $("#cta").hidden = over; $("#cta").textContent = "방송 보기";
     return;
   }
   $("#motto").innerHTML = "To infinity<br>and beyond!"; $("#mottoKo").hidden = false;
-  const items = basket.items, doneN = items.filter(isDone).length;
   $("#stamps").innerHTML = [0, 1, 2].map(i => {
     const v = items[i];
     if (isQuit(v)) return '<span class="spot quit">그만<br>봤어요</span>';
@@ -776,6 +672,9 @@ function renderHome(justId) {
   if (!basket.locked) {
     $("#sub").textContent = items.length ? `${3 - items.length}개 더 골라요` : "보고 싶은 영상 3개를 골라 담아요";
     cta.hidden = false; cta.textContent = items.length ? "마저 고르기" : "영상 3개 고르기";
+  } else if (over) {
+    $("#sub").textContent = "티켓 3장을 다 봤어요 · 내일 또 골라요";
+    cta.hidden = true;
   } else if (doneN === 3) {
     $("#sub").textContent = "티켓 3장을 다 썼어요. 새로 고를 수 있어요!";
     cta.hidden = false; cta.textContent = "새로 3개 고르기";
@@ -785,15 +684,11 @@ function renderHome(justId) {
   }
 }
 
-// 문은 하루에 한 번씩. 오늘 이미 쓴 문은 엄마 아빠 확인을 거쳐야 다시 열려요.
-function openDoor(m, min, name, go) {
-  const run = () => { startTimer(min, m); go(); };
-  if (usedToday()[m]) gate(`오늘 ${name}은 이미 봤어요. 한 번 더 열어 줄까요?`, run); else run();
-}
-$("#goMorning").addEventListener("click", () => openDoor("morning", 15, "아침 방송", playMorning));
-$("#goTheater").addEventListener("click", () => openDoor("theater", 30, "극장", () => { if (!basket.locked) openPicker(); }));
+// 오늘 몫을 다 본 뒤에는 엄마 아빠 확인을 거쳐야 다시 열려요
+$("#reopen").addEventListener("click", () => {
+  gate(`오늘 ${mode === "morning" ? "아침 방송" : "극장"}은 이미 봤어요. 한 번 더 열어 줄까요?`, () => { markUsed(mode, false); renderHome(); });
+});
 $("#cta").addEventListener("click", () => {
-  if (pausedLeft) return resumeTimer();
   if (mode === "morning") return playMorning();
   if (basket.locked && basket.items.every(isDone)) {
     basket.items.forEach(v => delete prog[v.id]); store.set("prog", prog);
@@ -810,7 +705,7 @@ $("#tickets").addEventListener("pointerdown", e => {
   tHold = setTimeout(() => {
     tHeld = true; t.classList.remove("holding");
     const i = +t.dataset.i, v = basket.items[i];
-    if (v && confirm(`'${v.title}' 티켓을 뺄까요?`)) {
+    if (v && !isDone(v) && confirm(`'${v.title}' 티켓을 뺄까요?`)) { // 다 본 티켓은 못 빼요(3장 넘게 보기 막음)
       basket.items.splice(i, 1); basket.locked = false; delete prog[v.id];
       store.set("prog", prog); saveBasket(); renderHome();
     }
@@ -830,12 +725,9 @@ $("#tickets").addEventListener("click", e => {
 
 /* ---------- 고르는 화면 ---------- */
 let ptab = store.get("ptab", "words");
-function openPicker() { if (timeUp || mode !== "theater" || !timerEnd) return; $("#picker").hidden = false; renderPicker(); }
-// 처음 1분 동안 고르는 화면의 '닫기' 옆에 되돌리기 버튼
-setInterval(() => { $("#pUndo").hidden = $("#picker").hidden || !inGrace(); }, 1000);
+function openPicker() { $("#picker").hidden = false; renderPicker(); }
 function closePicker() { $("#picker").hidden = true; renderHome(); }
 $("#pClose").addEventListener("click", closePicker);
-$("#pUndo").addEventListener("click", undoStart);
 $("#pOk").addEventListener("click", () => {
   if (basket.items.length < 3) return;
   basket.locked = true; saveBasket(); closePicker();
@@ -942,7 +834,6 @@ window.onYouTubeIframeAPIReady = () => { apiReady = true; if (pending) { const v
 (function () { const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
 
 function playVideo(v) {
-  if (timeUp) return;
   cur = v; lastT = 0;
   $("#now").textContent = v.title;
   $("#player").hidden = false; fitFrame();
@@ -1006,10 +897,11 @@ $("#quitBtn").addEventListener("click", () => {
   const quits = store.get("quits", []);
   quits.unshift({ id: v.id, title: v.title, ch: v.ch, seen: Math.round(p.seen), sec: v.sec, at: Date.now() });
   store.set("quits", quits.slice(0, 100));
-  closePlayer();
   const left = basket.items.filter(x => !isDone(x)).length;
+  if (!left) markUsed("theater", true);
+  closePlayer();
   $("#cheerTitle").textContent = "그만 봤어요";
-  $("#cheerMsg").textContent = left ? `티켓이 ${left}장 남았어요` : "티켓 3장을 다 썼어요. 새로 고를 수 있어요!";
+  $("#cheerMsg").textContent = left ? `티켓이 ${left}장 남았어요` : "티켓 3장을 다 봤어요 · 내일 또 골라요";
   $("#cheerStamp").hidden = true;
   $("#cheer").hidden = false;
 });
@@ -1025,8 +917,9 @@ function finish() {
     history = [{ ...v, at: Date.now() }, ...history.filter(h => h.id !== v.id)].slice(0, 200);
     store.set("history", history);
     const left = basket.items.filter(x => !isDone(x)).length;
+    if (!left) markUsed("theater", true);
     $("#cheerTitle").textContent = "끝까지 봤어요!";
-    $("#cheerMsg").textContent = left ? `티켓이 ${left}장 남았어요` : "티켓 3장을 다 썼어요. 새로 고를 수 있어요!";
+    $("#cheerMsg").textContent = left ? `티켓이 ${left}장 남았어요` : "티켓 3장을 다 봤어요 · 내일 또 골라요";
     $("#cheerStamp").hidden = false;
   } else {
     p.pos = 0; prog[v.id] = p; store.set("prog", prog);
@@ -1083,100 +976,6 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-/* ---------- 타이머 (아침 15분, 오후 30분) ----------
-   화면을 보고 있을 때만 흘러요. timerEnd > 0: 끝나는 시각(흐르는 중), < 0: -남은 ms(자리를 비워 멈춤: 화면을 떠남·틈틈의 세계 쉬기 창).
-   예전 버전이 남긴 양수 timerEnd도 그대로 읽혀요. 시간이 다 되면 '여기까지' 화면(3초 꾹 눌러야 닫힘). */
-let timerEnd = +store.get("timerEnd", 0) || 0;
-const leftOf = (end, now) => end > 0 ? end - now : -end;
-console.assert(leftOf(-5000, 1e12) === 5000 && leftOf(1e12 + 5000, 1e12) === 5000 && leftOf(-leftOf(1e12 + 7000, 1e12), 0) === 7000, "timer left math");
-const setEnd = v => { timerEnd = v; store.set("timerEnd", v || null); };
-function freeze() { if (timerEnd > 0) { tick(); if (timerEnd > 0) setEnd(-leftOf(timerEnd, Date.now())); } }
-function thaw() { if (timerEnd < 0 && !document.hidden && !document.querySelector(".tt-veil")) setEnd(Date.now() - timerEnd); }
-let timeUp = String(store.get("timeUp", "0")) === "1";
-let timerMin = +store.get("timerMin", 30) || 30;
-let mode = store.get("mode", null);   // "morning" | "theater"
-let wasOn = !!timerEnd;
-/* 잘못 눌렀을 때: 시작하고 3분 안에는 '시간 다시 고르기'로 첫 화면에 돌아갈 수 있어요(타이머도 처음 상태로) */
-const GRACE = 180000;
-let timerStart = +store.get("timerStart", 0) || 0;
-const inGrace = () => !!timerEnd && Date.now() - timerStart < GRACE;
-/* 잠깐 멈추기: 남은 시간을 pausedLeft에 보관하고, '이어서 보기'를 누르면 거기서부터 다시 흘러요 */
-let pausedLeft = +store.get("pausedLeft", 0) || 0;
-/* 하루 기록: 오늘 연 문(아침 방송·극장). 날짜가 바뀌면 새로 */
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-function usedToday() { const u = store.get("used", {}); return u && u.d === today() ? u : { d: today() }; }
-function markUsed(m, on) { const u = usedToday(); u[m] = on; store.set("used", u); }
-const LOCK = '<svg class="tt-icon" role="img" aria-label="잠김"><use href="/kids-hub/shared/icons.svg#i-lock"/></svg>';
-const NEXT = '<svg class="tt-icon"><use href="/kids-hub/shared/icons.svg#i-next"/></svg>';
-function cancelTimer() {
-  timerEnd = 0; pausedLeft = 0; mode = null;
-  store.set("timerEnd", null); store.set("pausedLeft", null); store.set("mode", null);
-  closePlayer(); $("#picker").hidden = true; $("#ctl").hidden = true; tick(); renderHome();
-}
-// 잘못 눌렀을 때(처음 3분): 오늘 쓴 것으로 치지 않아요
-function undoStart() { if (mode) markUsed(mode, false); cancelTimer(); }
-function startTimer(min, m) {
-  if (timeUp) return;
-  markUsed(m, true); pausedLeft = 0; store.set("pausedLeft", null);
-  timerMin = min; mode = m; timerEnd = Date.now() + min * 60000; timerStart = Date.now();
-  store.set("timerMin", min); store.set("mode", m); store.set("timerEnd", timerEnd); store.set("timerStart", timerStart);
-  tick();
-}
-function pauseTimer() {
-  if (!timerEnd) return;
-  pausedLeft = Math.max(1000, leftOf(timerEnd, Date.now())); timerEnd = 0;
-  store.set("pausedLeft", pausedLeft); store.set("timerEnd", null);
-  $("#ctl").hidden = true; closePlayer(); $("#picker").hidden = true; tick(); renderHome();
-}
-function resumeTimer() {
-  if (!pausedLeft || timeUp) return;
-  timerEnd = Date.now() + pausedLeft; pausedLeft = 0; timerStart = 0;   // 이어 볼 때는 '시간 다시 고르기' 없음
-  store.set("timerEnd", timerEnd); store.set("pausedLeft", null); store.set("timerStart", 0);
-  tick(); renderHome();
-  if (mode === "morning") playMorning(); else if (!basket.locked) openPicker();
-}
-function tick() {
-  thaw();
-  const left = timerEnd ? leftOf(timerEnd, Date.now()) : 0;
-  if (timerEnd && left <= 0) { timerEnd = 0; store.set("timerEnd", null); timeUp = true; store.set("timeUp", "1"); $("#ctl").hidden = true; }
-  const on = !!timerEnd;
-  if (on !== wasOn) { wasOn = on; if (!on && !pausedLeft && !timeUp) { mode = null; store.set("mode", null); } renderHome(); }
-  if (!$("#undo").hidden && !inGrace()) $("#undo").hidden = true;
-  $("#timerRun").hidden = !on && !pausedLeft;
-  $("#timerRun").setAttribute("aria-pressed", on ? "true" : "false");
-  if (on) $("#timerText").textContent = mmss(Math.ceil(left / 1000)) + " 남음";
-  else if (pausedLeft) $("#timerText").textContent = mmss(Math.ceil(pausedLeft / 1000)) + " 멈춤";
-  if (!$("#ctl").hidden && on) $("#ctlLeft").textContent = mmss(Math.ceil(left / 1000));
-  $("#timePill").hidden = !on;
-  if (on) $("#pillText").textContent = mmss(Math.ceil(left / 1000));
-  // 틈틈의 세계(tt.js)는 이 표시가 있는 동안 노는 시간으로 세지 않아요: '여기까지'·잠깐 멈춤 화면(재생 없음)
-  document.documentElement.toggleAttribute("data-tt-idle", timeUp || !!pausedLeft);
-  if (timeUp && $("#timeUp").hidden) {
-    closePlayer(); $("#picker").hidden = true;
-    $("#timeUpMsg").textContent = timerMin + "분 동안 잘 봤어요";
-    $("#timeUp").hidden = false;
-  }
-}
-// 타이머를 누르면 창이 떠요: 잠깐 멈추기는 누구나, 끄기는 엄마 아빠만(처음 3분은 '시간 다시 고르기')
-function openCtl() {
-  if (pausedLeft) return resumeTimer();
-  if (!timerEnd) return;
-  $("#ctlStop").textContent = inGrace() ? "잘못 눌렀어요. 시간 다시 고르기" : "타이머 끄기 (엄마 아빠)";
-  $("#ctlLeft").textContent = mmss(Math.ceil(leftOf(timerEnd, Date.now()) / 1000));
-  $("#ctl").hidden = false;
-}
-$("#timerRun").addEventListener("click", openCtl);
-$("#timePill").addEventListener("click", openCtl);
-$("#ctlClose").addEventListener("click", () => { $("#ctl").hidden = true; });
-$("#ctlPause").addEventListener("click", pauseTimer);
-$("#ctlStop").addEventListener("click", () => {
-  if (inGrace()) return undoStart();
-  $("#ctl").hidden = true;
-  gate("타이머를 끄면 오늘은 이 시간을 다 쓴 것으로 쳐요.", cancelTimer);
-});
-// 버튼이 보일 때 누르면 언제나 첫 화면으로(시간이 막 지난 순간에 눌러도)
-$("#undo").addEventListener("click", undoStart);
-
 /* 엄마 아빠 확인: 두 자리 곱셈(6~9단)을 맞히면 열려요. 틀리면 새 문제. */
 let gateFn = null, gateAns = 0, gateIn = "";
 function newQ() {
@@ -1196,25 +995,14 @@ $("#gatePad").addEventListener("click", e => {
   $("#gateA").textContent = gateIn;
 });
 $("#gateCancel").addEventListener("click", () => { $("#gate").hidden = true; gateFn = null; });
-let holdT = null; const hold = $("#holdBtn");
-hold.addEventListener("pointerdown", e => {
-  e.preventDefault(); hold.classList.add("holding");
-  holdT = setTimeout(() => { holdEnd(); timeUp = false; store.set("timeUp", null); mode = null; store.set("mode", null); $("#timeUp").hidden = true; tick(); }, 3000);
-});
-function holdEnd() { clearTimeout(holdT); holdT = null; hold.classList.remove("holding"); }
-["pointerup", "pointerleave", "pointercancel"].forEach(ev => hold.addEventListener(ev, holdEnd));
-hold.addEventListener("contextmenu", e => e.preventDefault());
-setInterval(tick, 1000);
-document.addEventListener("visibilitychange", () => { if (document.hidden) freeze(); else tick(); });
-addEventListener("pagehide", freeze);
-// 틈틈의 세계가 쉬기·묻기 창을 띄우면: 영상 멈추고 타이머도 멈춤(창이 닫히면 tick이 다시 흐르게 함)
-addEventListener("tt:pause", () => { try { player && player.pauseVideo && player.pauseVideo(); } catch {} freeze(); });
+// 틈틈의 세계가 쉬기·묻기 창을 띄우면 영상을 멈춰요(시간은 틈틈의 세계가 셈)
+addEventListener("tt:pause", () => { try { player && player.pauseVideo && player.pauseVideo(); } catch {} });
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-16-5";
+const BUILD = "2026-12-22-1";
 async function checkUpdate() {
-  if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#ctl").hidden || !$("#gate").hidden) return;
+  if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#gate").hidden) return;
   try {
     const t = await (await fetch("./?check=" + Date.now(), { cache: "no-store" })).text();
     const m = t.match(/const BUILD = "([^"]+)"/);
@@ -1233,10 +1021,9 @@ fetch("stage.json?b=" + BUILD, { cache: "no-store" }).then(r => r.ok ? r.json() 
   requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => h.classList.remove("closed"), 250)));
 })();
 
-// 예전 버전이 남긴 값 정리
-["tab", "picks", "watched"].forEach(k => { try { localStorage.removeItem(k); } catch {} });
+// 예전 버전이 남긴 값 정리(타이머 값이 남아 있으면 예전 iPad가 멈춰 보일 수 있어요)
+["tab", "picks", "watched", "timerEnd", "pausedLeft", "timeUp", "timerMin", "timerStart"].forEach(k => store.set(k, null));
 renderHome();
-tick();
 </script>
 </body>
 </html>

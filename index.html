@@ -38,8 +38,6 @@
   /* 틈틈의 세계 공통 값(tt.css) 위에 극장 색: 한밤 극장 벽 · 크림 글씨 · 라벤더 · 주 버튼은 빨간 막 */
   --tt-bg: #17132F; --tt-ink: #FFF0D5; --tt-dim: #AFA0D4; --tt-track: #4B3F7A; --tt-well: #2A2150;
   --tt-go: #E23A3A; --tt-on-go: #FFFFFF;
-  /* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 머리줄의 첫 칸. 미로와 같은 자리(위 띠 아래 8px) */
-  --tt-home-x: 12px; --tt-home-y: calc(var(--tt-sys) - env(safe-area-inset-top, 0px) + 8px);
 }
 /* 흰 바탕 화면(고르기·다 봤어요·창)에서는 공통 버튼이 짙은 글씨로 */
 .picker, .cheer, .sheet .card { --tt-bg: var(--paper); --tt-ink: var(--ink); --tt-dim: var(--muted); --tt-track: var(--line); --tt-well: var(--bg); }
@@ -206,7 +204,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   position: fixed; inset: 0; z-index: 10; background: var(--paper); color: var(--ink); display: flex; flex-direction: column;
   padding: var(--tt-sys) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
-.phead { padding: 8px 12px 0 calc(12px + var(--tt-home-w, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-s2); }
+.phead { padding: 8px 12px 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-s2); }
 .phead .tt-btn, .pbar .tt-btn { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-lift) var(--tt-s3) 0; gap: 8px; }
 .tray { display: flex; gap: var(--tt-s1); flex: 1; justify-content: center; min-width: 0; }
 /* 담은 칸: 눌러서 빼요. 손가락 칸 64 높이 */
@@ -217,7 +215,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .tray.shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 /* 좁으면 담은 칸은 아랫줄로 */
-@media (max-width: 700px) { .tray { order: 1; flex-basis: 100%; } }
+@media (max-width: 700px) { #pOk { margin-left: auto; } .tray { order: 1; flex-basis: 100%; } }
 .ptabs { display: flex; gap: var(--tt-s2); overflow-x: auto; padding: var(--tt-s2) var(--tt-s3); scrollbar-width: none; flex: none; }
 .ptabs::-webkit-scrollbar { display: none; }
 .ptab { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-lift) var(--tt-s4) 0; }
@@ -248,13 +246,16 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   position: fixed; inset: 0; background: #000; z-index: 20; display: flex; flex-direction: column;
   padding: var(--tt-sys) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
-.pbar { display: flex; align-items: center; gap: var(--tt-s2); padding: 8px 12px 8px calc(12px + var(--tt-home-w, 0px)); }
-/* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 위 막대의 첫 칸. 영상(iframe)은 막대 아래라 가리지 않음 */
-/* 재생 3초 뒤: 막대와 문을 투명하게만 해서 자리(영상 크기)는 그대로. 안 보이는 단추는 눌리지 않고 막대가 눌림을 받아 다시 보여요. 키보드로 들어오면 보임 */
-.pbar, body .tt-home { transition: opacity .3s, transform .18s; }
-body.calm .pbar:not(:has(:focus-visible)), body.calm .tt-home:not(:focus-visible) { opacity: 0; }
-body.calm .pbar:not(:has(:focus-visible)) > *, body.calm .tt-home:not(:focus-visible) { pointer-events: none; }
-@media (max-width: 600px) { .pbar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pbar .back { width: var(--tt-tap); padding: 0; } }
+.pbar { display: flex; align-items: center; gap: var(--tt-s2); padding: 8px 12px; }
+/* 막대 맨 앞에 tt.js가 [문][멈춤]을 넣고, 재생 중에는 TT.bar가 막대를 화면 위로 밀어 숨겨요(자리는 그대로라 영상 크기도 그대로) */
+/* 폰: 단추가 한 줄에 다 들어가게 글자 대신 아이콘만, 틈을 좁게 */
+@media (max-width: 600px) {
+  .pbar .lbl, .phead .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pbar .back, .phead #pClose { width: var(--tt-tap); padding: 0; }
+  .pbar, .phead { gap: var(--tt-s2) var(--tt-s1); }
+  .pbar #quitBtn, .phead #pOk { padding-left: var(--tt-s2); padding-right: var(--tt-s2); }
+  .pbar:has(#quitBtn:not([hidden])) .now { visibility: hidden; }
+}
 .now { color: #fff; font-family: var(--display); font-size: var(--tt-t1); font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .frame { width: 100%; aspect-ratio: 16 / 9; flex: none; }
@@ -280,8 +281,8 @@ body.calm .pbar:not(:has(:focus-visible)) > *, body.calm .tt-home:not(:focus-vis
 :root { --midnight: var(--tt-bg); --theater: #30254f; --gold: #ffc857; --cream: var(--tt-ink); --lavender: var(--tt-dim); --sky2: #76bceb; }
 body { background: var(--midnight); }
 .home { position: relative; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--midnight); }
-.home .top { position: absolute; z-index: 6; left: 0; right: 0; top: 0; min-height: calc(var(--tt-sys) + 8px + var(--tt-tap));
-  padding: calc(var(--tt-sys) + 8px) max(12px, env(safe-area-inset-right, 0px)) 0 calc(env(safe-area-inset-left, 0px) + 12px + var(--tt-home-w, 0px)); }
+.home .top { position: fixed; z-index: 6; left: 0; right: 0; top: 0; min-height: calc(var(--tt-sys) + 8px + var(--tt-tap));
+  padding: calc(var(--tt-sys) + 8px) max(12px, env(safe-area-inset-right, 0px)) 0 calc(env(safe-area-inset-left, 0px) + 12px); }
 .home .center { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: 0; justify-content: flex-start; max-width: 920px; }
 .scene { position: relative; height: clamp(340px, 62vh, 660px); overflow: hidden; transition: height .5s ease; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -359,7 +360,7 @@ body { background: var(--midnight); }
 <body>
 
 <div class="home" id="home">
-  <div class="top">
+  <div class="top" data-tt-bar>
     <span class="brand">English TV</span>
   </div>
 
@@ -399,8 +400,8 @@ body { background: var(--midnight); }
 </div>
 
 <div class="picker" id="picker" hidden>
-  <div class="phead">
-    <button class="tt-btn tt-bare" id="pClose" type="button"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-close"/></svg>닫기</button>
+  <div class="phead" data-tt-bar="stay">
+    <button class="tt-btn tt-bare" id="pClose" type="button" aria-label="닫기"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-close"/></svg><span class="lbl">닫기</span></button>
     <div class="tray" id="tray"></div>
     <button class="tt-btn tt-go" id="pOk" type="button" disabled><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-check"/></svg>정했어요</button>
   </div>
@@ -409,7 +410,7 @@ body { background: var(--midnight); }
 </div>
 
 <div class="player" id="player" hidden>
-  <div class="pbar">
+  <div class="pbar" data-tt-bar="stay">
     <button class="tt-btn tt-go back" id="back" type="button" aria-label="돌아가기"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-back"/></svg><span class="lbl">돌아가기</span></button>
     <div class="now" id="now"></div>
     <button class="tt-btn" id="quitBtn" type="button" hidden>그만 볼래요</button>
@@ -861,7 +862,7 @@ function startPlayer(v) {
     playerVars: { start: startAt(v), autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, hl: lang(v), cc_lang_pref: lang(v) },
     events: {
       onStateChange: e => {
-        if (e.data === 1 && veiled()) { player.pauseVideo(); return; }   // 덮개 뒤에서 늦게 시작한 재생도 멈춤
+        if (e.data === 1 && (veiled() || barTour())) { player.pauseVideo(); return; }   // 덮개나 사용법 뒤에서는 재생하지 않음
         if (e.data === 2) pausedAt = veiled() ? 0 : Date.now();   // 2 = 일시정지(덮개가 멈춘 것은 이어 틀지 않음)
         showBar(e.data === 1);
         if (e.data === 0) { if (cur && cur.series) onEpisodeEnd(); else finish(); }   // 0 = 끝
@@ -872,10 +873,25 @@ function startPlayer(v) {
 /* 위 막대: 재생 중이면 3초 뒤 숨고, 그 밖의 상태(일시정지·끝·버퍼링)면 계속 보여요. 유튜브 API를 못 쓰는 plainPlayer에서는 늘 보임 */
 let barTimer = 0;
 function showBar(thenHide) {
-  clearTimeout(barTimer); document.body.classList.remove("calm");
-  if (thenHide) barTimer = setTimeout(() => document.body.classList.add("calm"), 3000);
+  clearTimeout(barTimer); window.TT?.bar?.(true);
+  if (thenHide) barTimer = setTimeout(() => window.TT?.bar?.(false, true), 3000);
 }
-$("#player").addEventListener("click", e => { if (!e.target.closest(".stage")) showBar(playerState() === 1); });
+// 맨 위 띠(.tt-pull)나 막대 자리를 누르면 다시 보였다가 3초 뒤 숨음
+document.addEventListener("click", e => {
+  const pull = e.target.closest(".tt-pull");
+  if ($("#player").hidden || !(pull || e.target.closest("#player") && !e.target.closest(".stage"))) return;
+  if (pull && e.detail) document.activeElement.blur();   // 손가락으로 불렀으면 초점을 남기지 않음: 남으면 숨을 때 띠가 보일 수 있음
+  showBar(playerState() === 1);
+});
+// 숨는 막대 사용법: 사람마다 처음 한 번(TT.tour가 기억). 닫으면 이어서 재생
+function barTour() {
+  if (!window.TT?.tour?.("tv-bar", [{ el: ".pbar", say: "영상을 볼 때는 이 줄이 숨어요. 맨 위를 누르면 다시 나와요." }])) return false;
+  new MutationObserver((_, ob) => {
+    if (document.querySelector(".tt-tour")) return;
+    ob.disconnect(); if (player && !veiled()) player.playVideo();
+  }).observe(document.body, { childList: true });
+  return true;
+}
 function plainPlayer(v) {
   if ($("#player").hidden) return;
   $("#frame").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${startAt(v)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
@@ -976,7 +992,7 @@ if (window.visualViewport) visualViewport.addEventListener("resize", fitFrame);
 
 /* 전화가 와서 화면을 떠났다가 돌아오면 이어서 재생 (일부러 멈춘 지 3초 넘었으면 그대로) */
 function playerState() { try { return player && player.getPlayerState ? player.getPlayerState() : -1; } catch { return -1; } }
-const veiled = () => !!document.querySelector(".tt-veil");   // 틈틈의 세계 덮개
+const veiled = () => !!document.querySelector(".tt-veil, .tt-tour");   // 틈틈의 세계 덮개·사용법
 let returnTimers = [];
 document.addEventListener("visibilitychange", () => {
   if (!player || $("#player").hidden) { resumeOnReturn = false; return; }
@@ -1015,7 +1031,7 @@ addEventListener("tt:pause", () => { resumeOnReturn = false; returnTimers.forEac
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-22-2";
+const BUILD = "2026-12-22-3";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#gate").hidden) return;
   try {

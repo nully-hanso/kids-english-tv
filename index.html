@@ -47,10 +47,10 @@
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body {
-  margin: 0; background: var(--hall); color: var(--ink); font-family: var(--ko);
+  margin: 0; background: var(--hall); color: var(--ink); font-family: var(--tt-body);
   -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
 }
-button { font: inherit; color: inherit; }
+button { font: inherit; font-family: var(--ko); color: inherit; }
 button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 
 /* ---------- 첫 화면 ---------- */
@@ -120,14 +120,14 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .ticket .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .ticket .bar i { display: block; height: 100%; background: var(--c); border-radius: 3px; }
 /* 빈 티켓 */
-.ticket.empty { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 3px rgba(255,255,255,.16); -webkit-mask: none; mask: none; border-radius: var(--tt-r-board); align-items: center; justify-content: center; color: var(--dim); font-size: var(--tt-t2); gap: var(--tt-s2); }
+.ticket.empty { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 3px rgba(255,255,255,.16); -webkit-mask: none; mask: none; border-radius: var(--tt-r-board); align-items: center; justify-content: center; color: var(--dim); font-size: var(--tt-t2); gap: var(--tt-s2); padding-top: var(--tt-lift); }
 .ticket.empty .tt-icon { width: 30px; height: 30px; color: var(--c); }
 /* 다 본 티켓: 도장 */
 .ticket.done .stub img, .ticket.done .t { opacity: .45; }
 .stamp.quit { border-color: #4b587c; color: #4b587c; background: #fff; }
 .stamp {
   position: absolute; right: 18px; top: 50%; transform: translateY(-50%) rotate(-14deg);
-  border: 3px solid var(--coral); color: var(--coral); border-radius: 12px; padding: 4px 10px;
+  border: 3px solid var(--coral); color: var(--coral); border-radius: 12px; padding: calc(4px + var(--tt-lift)) 10px 4px;
   font-family: var(--ko); font-size: 20px; background: rgba(255,255,255,.85);
 }
 .ticket.just .stamp { animation: stamp .45s cubic-bezier(.2,1.6,.4,1) both; }
@@ -146,7 +146,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 /* 이 화면의 주 버튼 하나(tt-go, 빨강) */
 .cta { display: flex; width: fit-content; margin: var(--tt-s4) auto 0; }
 /* 엄마 아빠만 쓰는 버튼: 주 버튼이 아니라 작게 */
-.reopen { display: flex; width: fit-content; margin: var(--tt-s3) auto 0; height: var(--tt-tap); padding: 0 var(--tt-s3) 2px;
+.reopen { display: flex; width: fit-content; margin: var(--tt-s3) auto 0; height: var(--tt-tap); padding: var(--tt-lift) var(--tt-s3) 0;
   color: var(--tt-dim); font-size: var(--tt-t1); text-decoration: underline; text-underline-offset: 4px; }
 .foot { text-align: center; color: var(--dim); font-size: var(--tt-t1); margin: 0; opacity: .8; }
 .foot a { color: var(--dim); }
@@ -207,7 +207,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
   padding: var(--tt-sys) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
 .phead { padding: 8px 12px 0 calc(12px + var(--tt-home-w, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--tt-s2); }
-.phead .tt-btn, .pbar .tt-btn { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s3) 2px; gap: 8px; }
+.phead .tt-btn, .pbar .tt-btn { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-lift) var(--tt-s3) 0; gap: 8px; }
 .tray { display: flex; gap: var(--tt-s1); flex: 1; justify-content: center; min-width: 0; }
 /* 담은 칸: 눌러서 빼요. 손가락 칸 64 높이 */
 .slot { width: 96px; min-width: var(--tt-tap); height: var(--tt-tap); border-radius: var(--tt-r-cell); box-shadow: inset 0 0 0 2px var(--line); overflow: hidden; border: 0; padding: 0; background: var(--bg); cursor: pointer; flex: 0 1 auto; position: relative; }
@@ -220,7 +220,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 @media (max-width: 700px) { .tray { order: 1; flex-basis: 100%; } }
 .ptabs { display: flex; gap: var(--tt-s2); overflow-x: auto; padding: var(--tt-s2) var(--tt-s3); scrollbar-width: none; flex: none; }
 .ptabs::-webkit-scrollbar { display: none; }
-.ptab { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: 0 var(--tt-s4) 2px; }
+.ptab { flex: none; height: var(--tt-tap); font-size: var(--tt-t2); padding: var(--tt-lift) var(--tt-s4) 0; }
 .ptab[aria-pressed="true"] { background: var(--g); color: #fff; box-shadow: none; }
 .pbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
 .chrow { margin: 14px 0 22px; }
@@ -253,7 +253,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .pbar .quit { background: none; color: var(--tt-ink); }   /* .quit은 도장에도 쓰여서 여기서만 덮어써요 */
 @media (max-width: 600px) { .pbar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pbar .back { width: var(--tt-tap); padding: 0; } }
 .now { color: #fff; font-family: var(--display); font-size: var(--tt-t1); font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quit { flex: none; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; padding: 8px 14px; font-family: var(--ko); font-size: 16px; cursor: pointer; }
+.quit { flex: none; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; padding: calc(8px + var(--tt-lift)) 14px 8px; font-family: var(--ko); font-size: 16px; cursor: pointer; }
 .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .frame { width: 100%; aspect-ratio: 16 / 9; flex: none; }
 .frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; }
@@ -266,7 +266,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 .cheer { background: var(--bg); }
 .cheer h2 { font-family: var(--ko); font-weight: 400; font-size: var(--tt-t4); margin: 0; }
 .cheer p { margin: 0; font-size: var(--tt-t2); color: var(--muted); }
-.cheer .big { width: 124px; height: 124px; border-radius: 50%; border: 6px solid var(--coral); color: var(--coral); display: grid; place-items: center; font-family: var(--ko); font-size: 25px; transform: rotate(-12deg); animation: stamp2 .5s cubic-bezier(.2,1.6,.4,1) both; }
+.cheer .big { width: 124px; height: 124px; border-radius: 50%; border: 6px solid var(--coral); color: var(--coral); display: grid; place-items: center; padding-top: var(--tt-lift); font-family: var(--ko); font-size: 25px; transform: rotate(-12deg); animation: stamp2 .5s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes stamp2 { from { transform: rotate(-12deg) scale(2.4); opacity: 0; } }
 .cheer .tt-btn { margin-top: var(--tt-s2); }
 
@@ -338,7 +338,7 @@ body { background: var(--midnight); }
 /* 엄마 아빠 확인 */
 .sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(12,9,30,.74); }
 .sheet .card { width: min(100%, 360px); background: var(--paper); color: var(--ink); border-radius: var(--tt-r-board); padding: var(--tt-s4) var(--tt-s3) var(--tt-s3); display: flex; flex-direction: column; gap: var(--tt-s2); text-align: center; }
-.sheet h3 { margin: 0; font-weight: 400; font-size: 24px; }
+.sheet h3 { margin: 0; font-family: var(--ko); font-weight: 400; font-size: 24px; }
 .sheet .note { margin: 0 0 4px; color: var(--muted); font-size: var(--tt-t1); line-height: 1.35; }
 .sheet .plain { border: 0; background: none; color: var(--muted); font-family: var(--ko); font-size: 16px; padding: 8px; cursor: pointer; }
 .gate-q { margin: 0; font-family: var(--display); font-weight: 700; font-size: 40px; font-variant-numeric: tabular-nums; }
@@ -348,7 +348,7 @@ body { background: var(--midnight); }
 .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pad button { border: 0; border-radius: 14px; background: var(--bg); color: var(--ink); font-family: var(--display); font-size: 26px; padding: 10px 0; cursor: pointer; }
 .pad button:active { background: var(--line); }
-.pad .go { background: var(--ink); color: #fff; font-family: var(--ko); font-size: 19px; }
+.pad .go { background: var(--ink); color: #fff; font-family: var(--ko); font-size: 19px; padding: var(--tt-lift) 0 0; }
 </style>
 <link rel="stylesheet" href="stage.css">
 <script src="stage.js"></script>

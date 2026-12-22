@@ -495,6 +495,7 @@ const CHANNELS = [
   { cat: "nature", name: "Octonauts",        id: "UCXLLQkbYE-G9jYrra7R4Qsw", img: "45UOB3Elk3cgr5-TeFn33Msq314WsYpOHVCh6GaxTDflu76S5F04jFgA26l1xRYhFL9wduLI3w" },
   { cat: "nature", name: "Puffin Rock",      id: "UCBx2mmZhRBkPC2MK4bqcSHQ", img: "ePxZdelGH9UpfOgxN9h2lpYEiceoMcOGVggH1xbr4WvTFiuu3WSTPH5g32IMQCZD2vUcOHwQow" },
   { cat: "nature", name: "Maddie Moate",     id: "UCQ0_JQL4wdQd-Xe5hC4PwTg", img: "MVa_Smg9PxfpYeJ10ZZRD3ctucMJXTf7BqQYw3RgPBfyvxK_aZiAg1rTRIihCYrDXHI6AJRM" },
+  { cat: "nature", name: "Mark Rober", videos: ["DTvS9lvRxZ8", "tpg3VvoIVfA", "hFZFjoX2cGg", "lg5wznn3IBE", "7__r4FVj-EI"], img: "ytc/AIdro_ksXY2REjZ6gYKSgnWT5jC_zT9mX900vyFtVinR8KbHww" }, // 채널 전체가 아니라 부모가 고른 동물 퍼즐 영상만
   // 세계와 문화: 체스, 나라와 지리, 여행, 역사
   { cat: "world", name: "ChessKid",          id: "UCj_-bWUM8fK-PEQCNFwWq8w", img: "Qc5UUU0KviisiqZ1z24tOhpN2ZNnCgrTHDMyToHvWXK5Gj1KyDxGBq3JTDL619WB87hKNy9H" },
   { cat: "world", name: "KLT Geography",     id: "UCjE9oosITb_DAI8EMcsQ5TA", img: "9h2Q9jhCXmgOUB-a0mbGIE-qs0kpjx0upsbbzjU6C20TYw_FZRytjTJJzCJ9auFGEO69GneH" },
@@ -1032,7 +1033,7 @@ addEventListener("tt:pause", () => { resumeOnReturn = false; returnTimers.forEac
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-22-3";
+const BUILD = "2026-12-22-4";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#gate").hidden) return;
   try {

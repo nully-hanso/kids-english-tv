@@ -283,6 +283,7 @@ body { background: var(--midnight); }
 .home { position: relative; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--midnight); }
 .home .top { position: fixed; z-index: 6; left: 0; right: 0; top: 0; min-height: calc(var(--tt-sys) + 8px + var(--tt-tap));
   padding: calc(var(--tt-sys) + 8px) max(12px, env(safe-area-inset-right, 0px)) 0 calc(env(safe-area-inset-left, 0px) + 12px); }
+.home .top { pointer-events: none; } .home .top > * { pointer-events: auto; }   /* 고정된 투명 줄이 아래 티켓 누르기를 막지 않게 */
 .home .center { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: 0; justify-content: flex-start; max-width: 920px; }
 .scene { position: relative; height: clamp(340px, 62vh, 660px); overflow: hidden; transition: height .5s ease; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

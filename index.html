@@ -250,10 +250,12 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
 }
 .pbar { display: flex; align-items: center; gap: var(--tt-s2); padding: 8px 12px 8px calc(12px + var(--tt-home-w, 0px)); }
 /* 틈틈의 세계 문(tt.js): 첫 화면·고르기·플레이어 위 막대의 첫 칸. 영상(iframe)은 막대 아래라 가리지 않음 */
-.pbar .quit { background: none; color: var(--tt-ink); }   /* .quit은 도장에도 쓰여서 여기서만 덮어써요 */
+/* 재생 3초 뒤: 막대와 문을 투명하게만 해서 자리(영상 크기)는 그대로. 안 보이는 단추는 눌리지 않고 막대가 눌림을 받아 다시 보여요. 키보드로 들어오면 보임 */
+.pbar, body .tt-home { transition: opacity .3s, transform .18s; }
+body.calm .pbar:not(:has(:focus-visible)), body.calm .tt-home:not(:focus-visible) { opacity: 0; }
+body.calm .pbar:not(:has(:focus-visible)) > *, body.calm .tt-home:not(:focus-visible) { pointer-events: none; }
 @media (max-width: 600px) { .pbar .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pbar .back { width: var(--tt-tap); padding: 0; } }
 .now { color: #fff; font-family: var(--display); font-size: var(--tt-t1); font-weight: 600; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quit { flex: none; border: 0; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; padding: calc(8px + var(--tt-lift)) 14px 8px; font-family: var(--ko); font-size: 16px; cursor: pointer; }
 .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .frame { width: 100%; aspect-ratio: 16 / 9; flex: none; }
 .frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #000; }
@@ -410,7 +412,7 @@ body { background: var(--midnight); }
   <div class="pbar">
     <button class="tt-btn tt-go back" id="back" type="button" aria-label="돌아가기"><svg class="tt-icon" aria-hidden="true"><use href="/kids-hub/shared/icons.svg#i-back"/></svg><span class="lbl">돌아가기</span></button>
     <div class="now" id="now"></div>
-    <button class="tt-btn quit" id="quitBtn" type="button" hidden>그만 볼래요</button>
+    <button class="tt-btn" id="quitBtn" type="button" hidden>그만 볼래요</button>
   </div>
   <div class="stage"><div class="frame" id="frame"></div></div>
 </div>
@@ -637,7 +639,8 @@ function renderHome(justId) {
   document.documentElement.toggleAttribute("data-tt-idle", over);
   $("#home").classList.toggle("th", mode === "theater");
   $("#reopen").hidden = !over;
-  $("#tickets").hidden = $("#stamps").hidden = $("#habit").hidden = mode !== "theater";
+  $("#tickets").hidden = $("#stamps").hidden = mode !== "theater";
+  $("#habit").hidden = mode !== "theater" || store.get("habitSeen", false);   // 처음 한 번만: 극장에서 고르거나 재생하면 다시 안 나와요(기기마다)
   if (mode === "morning") {
     const k = todayKey();
     $("#motto").innerHTML = "아침 방송"; $("#mottoKo").hidden = true;
@@ -725,7 +728,7 @@ $("#tickets").addEventListener("click", e => {
 
 /* ---------- 고르는 화면 ---------- */
 let ptab = store.get("ptab", "words");
-function openPicker() { $("#picker").hidden = false; renderPicker(); }
+function openPicker() { store.set("habitSeen", true); $("#picker").hidden = false; renderPicker(); }
 function closePicker() { $("#picker").hidden = true; renderHome(); }
 $("#pClose").addEventListener("click", closePicker);
 $("#pOk").addEventListener("click", () => {
@@ -835,6 +838,7 @@ window.onYouTubeIframeAPIReady = () => { apiReady = true; if (pending) { const v
 
 function playVideo(v) {
   cur = v; lastT = 0;
+  if (!v.series) store.set("habitSeen", true);
   $("#now").textContent = v.title;
   $("#player").hidden = false; fitFrame();
   if (apiReady) startPlayer(v);
@@ -857,12 +861,21 @@ function startPlayer(v) {
     playerVars: { start: startAt(v), autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, hl: lang(v), cc_lang_pref: lang(v) },
     events: {
       onStateChange: e => {
-        if (e.data === 2) pausedAt = Date.now();   // 2 = 일시정지
+        if (e.data === 1 && veiled()) { player.pauseVideo(); return; }   // 덮개 뒤에서 늦게 시작한 재생도 멈춤
+        if (e.data === 2) pausedAt = veiled() ? 0 : Date.now();   // 2 = 일시정지(덮개가 멈춘 것은 이어 틀지 않음)
+        showBar(e.data === 1);
         if (e.data === 0) { if (cur && cur.series) onEpisodeEnd(); else finish(); }   // 0 = 끝
       },
     },
   });
 }
+/* 위 막대: 재생 중이면 3초 뒤 숨고, 그 밖의 상태(일시정지·끝·버퍼링)면 계속 보여요. 유튜브 API를 못 쓰는 plainPlayer에서는 늘 보임 */
+let barTimer = 0;
+function showBar(thenHide) {
+  clearTimeout(barTimer); document.body.classList.remove("calm");
+  if (thenHide) barTimer = setTimeout(() => document.body.classList.add("calm"), 3000);
+}
+$("#player").addEventListener("click", e => { if (!e.target.closest(".stage")) showBar(playerState() === 1); });
 function plainPlayer(v) {
   if ($("#player").hidden) return;
   $("#frame").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${startAt(v)}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
@@ -933,7 +946,7 @@ function finish() {
 $("#cheerOk").addEventListener("click", () => { $("#cheer").hidden = true; });
 
 function closePlayer() {
-  pending = null; resumeOnReturn = false;
+  pending = null; resumeOnReturn = false; showBar(false);
   if (player && player.destroy) { try { player.destroy(); } catch {} }
   player = null; cur = null;
   $("#quitBtn").hidden = true;
@@ -963,14 +976,16 @@ if (window.visualViewport) visualViewport.addEventListener("resize", fitFrame);
 
 /* 전화가 와서 화면을 떠났다가 돌아오면 이어서 재생 (일부러 멈춘 지 3초 넘었으면 그대로) */
 function playerState() { try { return player && player.getPlayerState ? player.getPlayerState() : -1; } catch { return -1; } }
+const veiled = () => !!document.querySelector(".tt-veil");   // 틈틈의 세계 덮개
+let returnTimers = [];
 document.addEventListener("visibilitychange", () => {
   if (!player || $("#player").hidden) { resumeOnReturn = false; return; }
   if (document.hidden) {
     const st = playerState();
-    resumeOnReturn = !document.querySelector(".tt-veil") && (st === 1 || st === 3 || (st === 2 && Date.now() - pausedAt < 3000));
+    resumeOnReturn = !veiled() && (st === 1 || st === 3 || (st === 2 && Date.now() - pausedAt < 3000));
   } else if (resumeOnReturn) {
     resumeOnReturn = false;
-    [500, 1500, 3000].forEach(ms => setTimeout(() => {
+    returnTimers = [500, 1500, 3000].map(ms => setTimeout(() => {
       if (player && !$("#player").hidden && !document.hidden && playerState() !== 1) { try { player.playVideo(); } catch {} }
     }, ms));
   }
@@ -995,12 +1010,12 @@ $("#gatePad").addEventListener("click", e => {
   $("#gateA").textContent = gateIn;
 });
 $("#gateCancel").addEventListener("click", () => { $("#gate").hidden = true; gateFn = null; });
-// 틈틈의 세계가 쉬기·묻기 창을 띄우면 영상을 멈춰요(시간은 틈틈의 세계가 셈)
-addEventListener("tt:pause", () => { try { player && player.pauseVideo && player.pauseVideo(); } catch {} });
+// 틈틈의 세계가 쉬기·묻기 창을 띄우면 영상을 멈춰요(시간은 틈틈의 세계가 셈). tt:resume에는 아무것도 안 함: 아이가 직접 다시 틀어요
+addEventListener("tt:pause", () => { resumeOnReturn = false; returnTimers.forEach(clearTimeout); try { player && player.pauseVideo && player.pauseVideo(); } catch {} });
 
 /* 홈 화면 앱은 예전 페이지를 계속 들고 있을 수 있어서, 화면으로 돌아올 때와 10분마다 새 버전이 있는지 확인해요.
    영상을 보거나 고르는 중에는 건드리지 않고, 첫 화면에 있을 때만 새로 불러와요. 올릴 때마다 BUILD를 바꿔 주세요. */
-const BUILD = "2026-12-22-1";
+const BUILD = "2026-12-22-2";
 async function checkUpdate() {
   if (!$("#player").hidden || !$("#picker").hidden || !$("#cheer").hidden || !$("#gate").hidden) return;
   try {

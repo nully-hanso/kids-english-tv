@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27",
+"updated": "2026-12-29",
 "videos": [
 {
 "ch": "Storyline Online",
@@ -930,14 +930,6 @@
 "sec": 1030
 },
 {
-"ch": "Caillou",
-"key": "UC4yQCVlLhTmOqX5kUkAGr0g",
-"cat": "words",
-"id": "T5u-fiIugTg",
-"title": "Caillou Bakes a Cake | Caillou - WildBrain | Learning for Children",
-"sec": 1208
-},
-{
 "ch": "동화로 듣는 탈무드",
 "key": "PLbg_P_ae3xhVjusc70u0RJ93wDrG8bwog",
 "cat": "words",
@@ -1645,6 +1637,14 @@
 "ch": "Odd Squad",
 "key": "UCNTJoDF--ZRdsls2HOKAwRw",
 "cat": "science",
+"id": "EJIvseDFDj4",
+"title": "🎉 New Year's Eve Mystery! The Kid Who Can’t Count Down | Odd Squad | STEM Shows for Kids",
+"sec": 192
+},
+{
+"ch": "Odd Squad",
+"key": "UCNTJoDF--ZRdsls2HOKAwRw",
+"cat": "science",
 "id": "cgqenGEq_HU",
 "title": "🎅 Ms. O Is on Santa’s NAUGHTY List! 😱 | Odd Squad | STEM Shows for Kids",
 "sec": 169
@@ -1872,14 +1872,6 @@
 "id": "ESzhSi1zkUc",
 "title": "🧸 Odd Squad Puppet Panic! Agents Turned Into Puppets?! 😱| Odd Squad | STEM Shows for Kids",
 "sec": 185
-},
-{
-"ch": "Odd Squad",
-"key": "UCNTJoDF--ZRdsls2HOKAwRw",
-"cat": "science",
-"id": "RflPCovOCQ0",
-"title": "🔍 The Mystery of the Flattened Cube! | Odd Squad | STEM Shows for Kids",
-"sec": 177
 },
 {
 "ch": "Numberock",
@@ -6158,7 +6150,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "N87SqnQSNoM",
-"title": "The story of the 500-year Joseon Dynasty begins🔍 | Elementary Korean History Joseon Dynasty Annal...",
+"title": "500년 조선 왕조의 이야기가 시작된다🔍 | 초등 한국사 조선시대 조선왕조실록 ★ 지니스쿨 역사",
 "sec": 206
 },
 {
@@ -6166,7 +6158,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "hzrDbDf2Lds",
-"title": "Did Joseon Kings Eat 5 Meals a Day Plus Late-Night Snacks?! | The Royal Table Surasang and Suraga...",
+"title": "조선 왕은 하루 5끼에 야식까지 먹었다?! | 왕의 밥상 수라상과 수라간 | 한국사 상식 - 우리가 몰랐던 조선 | 초등 이야기 한국사 조선시대 ★ 지니스쿨 역사",
 "sec": 394
 },
 {
@@ -6174,7 +6166,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "sP99_97-mXU",
-"title": "Must-Know Trojan War Story Before Watching 'The Odyssey'! | Odysseus' 'Trojan Horse' Operation",
+"title": "영화 '오디세이' 관람 전 꼭 알아야 할 트로이 전쟁 이야기! | 오디세우스 '트로이 목마' 작전",
 "sec": 193
 },
 {
@@ -6190,7 +6182,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "UvrbyvgQpaE",
-"title": "👑 The King's Seat, Joseon's Throne ㅣ Korean History Knowledge ㅣ Elementary Korean History ★ Genie...",
+"title": "👑 왕이 머물던 자리, 조선의 어좌 ㅣ 한국사 상식 ㅣ 초등 한국사 ★지니스쿨",
 "sec": 146
 },
 {

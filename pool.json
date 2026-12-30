@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29",
+"updated": "2026-12-30",
 "videos": [
 {
 "ch": "Storyline Online",
@@ -920,14 +920,6 @@
 "id": "PfpALSeZ5tY",
 "title": "Caillou at the Aquarium | Caillou - WildBrain | Learning for Children",
 "sec": 1078
-},
-{
-"ch": "Caillou",
-"key": "UC4yQCVlLhTmOqX5kUkAGr0g",
-"cat": "words",
-"id": "l7rmB_2jmTQ",
-"title": "Caillou at the Optometrist | Caillou - WildBrain | Learning for Children",
-"sec": 1030
 },
 {
 "ch": "동화로 듣는 탈무드",
@@ -3738,14 +3730,6 @@
 "sec": 257
 },
 {
-"ch": "Blaze and the Monster Machines",
-"key": "UCmWZB57dUwFfj847-4y63JA",
-"cat": "science",
-"id": "FOd81DQZ8-Q",
-"title": "Juan Gets BABY-fied! 👶 | Kid Cowboy: Guess the Gadget #30 | Nick Jr.",
-"sec": 228
-},
-{
 "ch": "Handyman Hal",
 "key": "UC8KyyhPfL4v2sZGbcGg7b7Q",
 "cat": "science",
@@ -6150,7 +6134,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "N87SqnQSNoM",
-"title": "500년 조선 왕조의 이야기가 시작된다🔍 | 초등 한국사 조선시대 조선왕조실록 ★ 지니스쿨 역사",
+"title": "The story of the 500-year Joseon Dynasty begins🔍 | Elementary Korean History Joseon Dynasty Annal...",
 "sec": 206
 },
 {
@@ -6158,7 +6142,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "hzrDbDf2Lds",
-"title": "조선 왕은 하루 5끼에 야식까지 먹었다?! | 왕의 밥상 수라상과 수라간 | 한국사 상식 - 우리가 몰랐던 조선 | 초등 이야기 한국사 조선시대 ★ 지니스쿨 역사",
+"title": "Did Joseon Kings Eat 5 Meals a Day Plus Late-Night Snacks?! | The Royal Table Surasang and Suraga...",
 "sec": 394
 },
 {
@@ -6166,7 +6150,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "sP99_97-mXU",
-"title": "영화 '오디세이' 관람 전 꼭 알아야 할 트로이 전쟁 이야기! | 오디세우스 '트로이 목마' 작전",
+"title": "Must-Know Trojan War Story Before Watching 'The Odyssey'! | Odysseus' 'Trojan Horse' Operation",
 "sec": 193
 },
 {
@@ -6182,7 +6166,7 @@
 "key": "UCvkLnjWQIntS0pnreTEfP_g",
 "cat": "world",
 "id": "UvrbyvgQpaE",
-"title": "👑 왕이 머물던 자리, 조선의 어좌 ㅣ 한국사 상식 ㅣ 초등 한국사 ★지니스쿨",
+"title": "👑 The King's Seat, Joseon's Throne ㅣ Korean History Knowledge ㅣ Elementary Korean History ★ Genie...",
 "sec": 146
 },
 {
@@ -9781,6 +9765,14 @@
 "ch": "Cosmic Kids Yoga",
 "key": "UC5uIZ2KOZZeQDQo_Gsi_qbQ",
 "cat": "arts",
+"id": "KAyEZ7vq5Tk",
+"title": "Treasure Map | Jaime's Yoga Adventures! | Kids Animated Yoga",
+"sec": 892
+},
+{
+"ch": "Cosmic Kids Yoga",
+"key": "UC5uIZ2KOZZeQDQo_Gsi_qbQ",
+"cat": "arts",
 "id": "5qLPHeYLHuQ",
 "title": "How to Make a Worry Box | Mindfulness for Kids | Cosmic Kids Zen Den",
 "sec": 306
@@ -10008,14 +10000,6 @@
 "id": "YMyVcc6UEzs",
 "title": "Preschool Yoga Adventure with Trucks & Transport! - Yoga Time!",
 "sec": 129
-},
-{
-"ch": "Cosmic Kids Yoga",
-"key": "UC5uIZ2KOZZeQDQo_Gsi_qbQ",
-"cat": "arts",
-"id": "HH_UitaaPoE",
-"title": "Animal Kids Yoga – 10-Minute Movement Break | Cosmic Kids",
-"sec": 601
 }
 ],
 "series": {
@@ -10576,6 +10560,11 @@
 ],
 "PL9963YeJsUgDDsD8h03NdygEp7Arkh_b6": [
 {
+"id": "N87SqnQSNoM",
+"title": "The story of the 500-year Joseon Dynasty begins🔍 | Elementary Korean History Joseon Dynasty Annal...",
+"sec": 206
+},
+{
 "id": "OUDeL7OgGt0",
 "title": "조선의 장군은 어떤 모습일까? l 궁금하다면 직접 만들어봐ㅣ충무공 이순신 탄신일 l  초등 이야기 한국사 조선시대 ★ 지니스쿨 역사",
 "sec": 166
@@ -10731,6 +10720,11 @@
 "sec": 201
 },
 {
+"id": "xUl9mcmtMzI",
+"title": "[한글날 특집] 훈민정음의 창제와 반포 | 세종대왕의 업적 | 소중한 한글 | 한국사 조선시대 애니메이션 ★ 지니스쿨 역사",
+"sec": 703
+},
+{
 "id": "MI50CoPfzuo",
 "title": "Love in 명절 | 조선시대 사랑과 전쟁 #2 | 우리가 몰랐던 조선 | 교과서엔 없는 조선시대 이야기★지니스쿨 역사 애니메이션",
 "sec": 192
@@ -10789,11 +10783,6 @@
 "id": "nmDegW1VakU",
 "title": "진격의 프랑스 함대, 병인양요 | 프랑스군을 막아라! | 어린이 조선왕조실록 | 초등 이야기 한국사 조선시대 ★ 지니스쿨 역사",
 "sec": 198
-},
-{
-"id": "nJRqTFucnYU",
-"title": "을미사변! 명성황후의 끔찍한 비극 | 조선을 둘러싼 청나라 vs 일본 vs 러시아 힘대결 | 어린이 조선왕조실록 | 초등 이야기 한국사 조선시대 ★지니스쿨 역사",
-"sec": 212
 },
 {
 "id": "m-YBfKWlyCQ",
